@@ -6,21 +6,22 @@
   const {lessons,id,title}=course, key=id+'-progress-v1';
   const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
   let done=read();
-  const solved=i=>[1,2,3].filter(n=>done[i+'-'+n]).length;
+  const {numbers,count}=Practice;
+  const solved=i=>numbers.filter(n=>done[i+'-'+n]).length;
   const initial=Number(params.get('lesson'));
-  let index=params.has('lesson')&&Number.isInteger(initial)&&lessons[initial]?initial:Math.max(0,lessons.findIndex((l,i)=>solved(i)<3));
+  let index=params.has('lesson')&&Number.isInteger(initial)&&lessons[initial]?initial:Math.max(0,lessons.findIndex((l,i)=>solved(i)<count));
   let tab='theory', variant=1, problem, last, exam, started, level=0, streak=0, total=0;
   let single=params.has('lesson')&&params.get('mix')!=='1';
   const link=i=>`course.html?id=${id}&lesson=${i}`;
   const btn=(text,id,primary=false)=>`<button id="${id}" class="lq-btn${primary?' lq-btn--primary':''}">${text}</button>`;
   const options=(active,progress=false)=>lessons.map((l,i)=>
-    `<option value="${i}" ${i===active?'selected':''}>${l.title}${progress?' · '+solved(i)+'/3':''}</option>`).join('');
+    `<option value="${i}" ${i===active?'selected':''}>${l.title}${progress?' · '+solved(i)+'/'+count:''}</option>`).join('');
   const question=p=>`<div class="problem">${p.question}</div>`;
   function steps(p,l){
     const i=lessons.indexOf(l);
-    const {labels,check}=Coach.get(id,i);
-    return `<div class="why"><strong>Как выбрать метод</strong><p>${l.theory}</p>
-      <div class="equation">${l.formula}</div></div>
+    const {labels,check}=p.labels?p:Coach.get(id,i);
+    return `<div class="why"><strong>Как выбрать метод</strong>${p.formula?'':`<p>${l.theory}</p>`}
+      <div class="equation">${p.formula||l.formula}</div></div>
       <ol class="steps-list">${p.steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
       <div class="equation">${p.answers.map((v,j)=>labels[j]+' = '+Practice.display(v)).join(' · ')}</div>
       <div class="why verify"><strong>Как проверить ответ</strong><p>${check}</p></div>`;
@@ -55,19 +56,19 @@
   $('exam').onclick=()=>open('exam');
   function paint(){
     const n=lessons.reduce((s,l,i)=>s+solved(i),0);
-    $('totalDone').textContent='Решено '+n+' из '+lessons.length*3+' задач';
-    $('doneBar').style.width=100*n/(lessons.length*3)+'%';
+    $('totalDone').textContent='Решено '+n+' из '+lessons.length*count+' задач';
+    $('doneBar').style.width=100*n/(lessons.length*count)+'%';
     const search=$('lessonSearch').value.toLowerCase().trim().replaceAll('ё','е');
     const inLesson=!['gen','exam','calc'].includes(tab);
     $('calculator').setAttribute('aria-pressed',tab==='calc');
     $('lessonList').innerHTML=lessons.map((l,i)=>l.title.toLowerCase().replaceAll('ё','е').includes(search)?
       `<button data-lesson="${i}" aria-current="${i===index&&inLesson}"><small>${i+1}</small>
-      <span>${l.title}</span><small>${solved(i)===3?'✓':solved(i)+'/3'}</small></button>`:'').join('')||'<p>Нет совпадений</p>';
+      <span>${l.title}</span><small class="${solved(i)===count?'done':''}">${solved(i)}/${count}</small></button>`:'').join('')||'<p>Нет совпадений</p>';
     $('lessonMobile').innerHTML='<option value="" disabled>К темам раздела</option>'+options(index,true);
     if(!inLesson)$('lessonMobile').value='';
     $('generator').setAttribute('aria-pressed',tab==='gen');
     $('exam').setAttribute('aria-pressed',tab==='exam');
-    main.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('solved',!!done[index+'-'+b.dataset.n]));
+    Studio.markDots(main,n=>done[index+'-'+n]);
   }
   function choose(i){
     index=i;
@@ -77,7 +78,8 @@
   }
   function open(mode,scroll=true){
     tab=mode;
-    history.replaceState(null,'',link(index)+(mode==='gen'?'&mode=gen&mix='+Number(!single):''));
+    const suffix=mode==='gen'?'&mode=gen&mix='+Number(!single):mode==='practice'?'&task='+variant:'';
+    history.replaceState(null,'',link(index)+suffix);
     if(tab==='gen')random();
     else if(tab==='exam')startExam();
     else if(tab==='calc')calculator();
@@ -103,14 +105,17 @@
       $('practice').onclick=()=>open('practice');
     }else{
       problem=Practice.fixed(l,variant);
-      body.innerHTML=`<div class="study-row"><span class="eyebrow">Задача</span>${[1,2,3].map(n=>
-        `<button class="lq-btn lq-btn--sm" data-n="${n}" aria-pressed="${variant===n}">${n}</button>`).join('')}
+      body.innerHTML=`${Studio.dots(count,variant)}
+        <div class="study-row"><span class="eyebrow">Задача ${variant} из ${count}</span>
         <span class="timer" id="timer"></span></div><div id="task"></div>
-        <div class="study-row">${btn('Ещё по теме','more')}${btn(variant<3?'Следующая задача':index===lessons.length-1?'К контрольной':'Следующая тема','next')}</div>`;
-      body.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{variant=+b.dataset.n;open('practice')});
+        <div class="study-row practice-nav">${btn('Предыдущая','prev')}${btn('Ещё по теме','more')}
+        ${btn(variant<count?'Следующая задача':index===lessons.length-1?'К контрольной':'Следующая тема','next',true)}</div>`;
+      body.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{variant=+b.dataset.n;open('practice',false)});
+      $('prev').disabled=variant===1;
+      $('prev').onclick=()=>{if(variant>1){variant--;open('practice')}};
       $('more').onclick=()=>{single=true;open('gen')};
       $('next').onclick=()=>{
-        if(variant<3){variant++;open('practice')}
+        if(variant<count){variant++;open('practice')}
         else if(index+1<lessons.length)choose(index+1);
         else open('exam');
       };
@@ -168,7 +173,7 @@
     task();
   }
   function startExam(){
-    const pool=lessons.flatMap((l,i)=>[1,2,3].map(n=>({i,n})));
+    const pool=lessons.flatMap((l,i)=>numbers.map(n=>({i,n})));
     for(let i=pool.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [pool[i],pool[j]]=[pool[j],pool[i]];
@@ -202,11 +207,11 @@
   function task(){
     const p=problem,test=tab==='exam';
     const i=test?exam.list[exam.results.length].i:tab==='gen'?lessons.indexOf(p.lesson):index;
-    const l=lessons[i],{labels,check:verification}=Coach.get(id,i);
+    const l=lessons[i],{labels,check:verification}=p.labels?p:Coach.get(id,i);
     if(!test)started=Date.now();
     tick();
     let tried=false,seen=false,finished=false;
-    $('task').innerHTML=(tab==='gen'&&level===0?'<div class="given-rule">'+l.formula+'</div>':'')+question(p)+`<div class="study-row answers">
+    $('task').innerHTML=(tab==='gen'&&level===0?'<div class="given-rule">'+(p.formula||l.formula)+'</div>':'')+question(p)+`<div class="study-row answers">
       ${p.answers.map((_,i)=>`<label>${labels[i]}<input class="ans" autocomplete="off" placeholder="Число или дробь"></label>`).join('')}
       ${btn('Проверить','chk',true)}</div>
       <small class="note">Можно ввести −2, 0,75 или 3/4. Для периодической дроби используй обычную дробь.</small>
@@ -214,7 +219,7 @@
       ${test?'':`<div class="study-row">${btn('Подсказка','hint')}${btn('Подробное решение','solve')}</div><div id="extra" hidden></div>`}`;
     const fields=Array.from(main.querySelectorAll('.ans')),fb=main.querySelector('.fb');
     if(!test){
-      $('hint').onclick=()=>{$('extra').hidden=false;$('extra').innerHTML='<div class="given-rule">'+l.formula+'</div>'+p.steps[0]};
+      $('hint').onclick=()=>{$('extra').hidden=false;$('extra').innerHTML='<div class="given-rule">'+(p.formula||l.formula)+'</div>'+p.steps[0]};
       $('solve').onclick=()=>{
         seen=true;
         $('extra').hidden=false;
@@ -268,5 +273,7 @@
   window.TrainerBridge={key,mode:()=>tab,genTask:()=>problem,onSave:null,setDone(data){done=data||{};paint()}};
   window.addEventListener('pageshow',()=>{done=read();paint()});
   window.addEventListener('storage',e=>{if(e.key===key){done=read();paint()}});
-  open(params.get('mode')==='gen'?'gen':'theory',false);
+  const requested=Number(params.get('task'));
+  if(numbers.includes(requested))variant=requested;
+  open(params.get('mode')==='gen'?'gen':numbers.includes(requested)?'practice':'theory',false);
 })();

@@ -11,6 +11,11 @@ for(const name of ['limits','derivatives','integrals']){
  const out=vm.runInContext('('+ (name=>{
   let count=0;
   const issues=[],fail=(t,i,m,P)=>issues.push([t,i,m,P.f||P.y||P.q,P.ans]);
+  for(const topic of TOPICS){
+    const questions=new Set(topic.probs.map(p=>p.q));
+    if(topic.probs.length<10 || questions.size!==topic.probs.length || questions.has(undefined))
+      throw Error('Проверь число задач и уникальность условий в теме '+topic.title);
+  }
   TOPICS.forEach((T,t)=>T.probs.forEach((P,i)=>{
     count++;
     try{

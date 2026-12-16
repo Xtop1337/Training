@@ -82,10 +82,6 @@ h3{font-size:17px;margin:22px 0 8px}
 sup{font-size:.68em;line-height:0}
 sup .fr{font-size:.85em}
 .why{font-family:"Golos Text",system-ui,sans-serif;font-size:13px;color:var(--muted);margin-left:6px}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.dots button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
-.dots button.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
-.dots button[aria-current="true"]{border-color:var(--ink);border-width:2px}
 .ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ansrow label{font-family:"STIX Two Text",serif;font-size:20px;white-space:nowrap}
 input.ans{font:19px/1.3 "STIX Two Text",serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);flex:1 1 220px;min-width:0}
@@ -2955,6 +2951,20 @@ probs:[
 {type:'def',f:'e^(-x)*sin(x)',a:'0',b:'inf',ans:'1/2',hint:'Циклический + несобственный.',sol:['−e⁻ˣ(sin x + cos x)/2: 0 − (−½) = ½.']}
 ]}
 ];
+// Добавляем в конец, чтобы сохранить старые номера и прогресс.
+TOPICS[0].probs.push({type:'def',f:'x+2',a:'0',b:'4',ans:'16',hint:'Площадь под прямой равна площади трапеции.',sol:[
+  'На концах отрезка высоты равны 2 и 6. Умножь среднее высот на ширину 4.',
+  'Получаем (2 + 6) · 4/2 = 16. То же даёт первообразная x²/2 + 2x.']});
+TOPICS[1].probs.push({type:'int',f:'6x^2-4',ans:'2x^3-4x',hint:'Увеличь показатель при x на единицу и раздели коэффициент на новый показатель.',sol:[
+  'Для 6x² получаем 6x³/3 = 2x³, для −4 получаем −4x.',
+  'Запиши 2x³ − 4x + C и проверь дифференцированием.']});
+TOPICS[3].probs.push({type:'int',f:'(x-2)*(x+2)',ans:'x^3/3-4x',hint:'Разность квадратов упрощает произведение.',sol:[
+  'Под интегралом остаётся x² − 4.',
+  'Первообразная равна x³/3 − 4x + C.']});
+TOPICS[8].probs.push({type:'int',f:'1/(x^2+4x+13)',ans:'arctg((x+2)/3)/3',hint:'Выдели в знаменателе квадрат (x + 2)².',sol:[
+  'x² + 4x + 13 = (x + 2)² + 9. Положи t = (x + 2)/3.',
+  'Тогда dx = 3dt, а знаменатель равен 9(1 + t²).',
+  'Получаем ⅓ arctg((x + 2)/3) + C.']});
 if(typeof module!=='undefined')module.exports={TOPICS};
 
 </script>
@@ -3011,7 +3021,7 @@ $('#mob').addEventListener('change',e=>{const v=e.target.value;if(v==='calc'||v=
 document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>openMode(b.dataset.mode));
 function openTopic(t){state.mode='topic';state.t=t;state.tab='theory';state.i=0;render();main.scrollIntoView({block:'start'})}
 function openMode(m){state.mode=m;render();main.scrollIntoView({block:'start'})}
-function render(){renderNav();({exam:renderExam,calc:renderCalc,gen:renderGen,topic:renderTopic})[state.mode]()}
+function render(){if(state.mode!=='topic')TopicPicker.updateMode();renderNav();({exam:renderExam,calc:renderCalc,gen:renderGen,topic:renderTopic})[state.mode]()}
 
 function renderTopic(){
   const T=TOPICS[state.t];
@@ -3029,14 +3039,16 @@ function renderTopic(){
     <div class="navrow"><span></span><button class="btn primary" id="toPr">Решать задачи</button></div>`;
     $('#toPr').onclick=()=>{state.tab='prac';renderTopic()};
   }else{
-    body.innerHTML=`<div class="dots">${T.probs.map((_,i)=>`<button data-i="${i}" class="${done[key(state.t,i)]?'ok':''}" aria-current="${i===state.i}" aria-label="Задача ${i+1}">${i+1}</button>`).join('')}</div><div id="card"></div>
+    body.innerHTML=`${Studio.dots(T.probs.length,state.i+1)}<div id="card"></div>
     <div class="navrow"><button class="btn ghost" id="prev" ${state.i===0?'disabled':''}>Предыдущая</button>
     <button class="btn" id="next">${state.i<T.probs.length-1?'Следующая задача':(state.t<TOPICS.length-1?'Следующая тема':'К контрольной')}</button></div>`;
-    body.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{state.i=+b.dataset.i;renderTopic()});
+    const mark=()=>Studio.markDots(body,n=>done[key(state.t,n-1)]);
+    mark();
+    body.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{state.i=+b.dataset.n-1;renderTopic()});
     $('#prev').onclick=()=>{state.i--;renderTopic()};
     $('#next').onclick=()=>{if(state.i<T.probs.length-1){state.i++;renderTopic()}else if(state.t<TOPICS.length-1){openTopic(state.t+1)}else startExam()};
     renderProblem($('#card'),T.probs[state.i],{label:`Задача ${state.i+1}`,onResult:ok=>{if(ok){done[key(state.t,state.i)]=true;save();renderNav();
-      const d=body.querySelector(`.dots button[data-i="${state.i}"]`);if(d)d.classList.add('ok')}}});
+      mark()}}});
   }
   TopicPicker.action();
 }

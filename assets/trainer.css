@@ -110,15 +110,6 @@ button:disabled,button.btn:disabled{opacity:.45;transform:none;cursor:default}
 .tabs button[aria-selected="true"]{color:var(--ink);background:linear-gradient(180deg,var(--glass-hi),var(--fill-hover));
   box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px var(--rim-soft),0 5px 14px -6px var(--shade)}
 
-.dots{gap:7px}
-.dots button{width:32px;height:32px;border:1px solid var(--rim-soft);
-  background:linear-gradient(180deg,var(--fill-hover),var(--fill));
-  box-shadow:inset 0 1px 0 var(--rim),0 4px 10px -6px var(--shade);transition:transform .45s var(--spring)}
-.dots button:hover{transform:scale(1.1)}
-.dots button.ok{color:#fff;border-color:transparent;
-  background:radial-gradient(circle at 35% 28%,color-mix(in oklab,var(--ok) 50%,white),var(--ok) 65%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 10px -4px var(--ok)}
-.dots button[aria-current="true"]{border-width:1px;box-shadow:inset 0 1px 0 var(--rim),0 0 0 2px var(--accent)}
 
 input.ans{border:1px solid var(--rim-soft);border-radius:var(--r-md);background:var(--well);color:var(--ink);
   box-shadow:inset 0 2px 6px -3px var(--shade);transition:box-shadow .2s,border-color .2s}

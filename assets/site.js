@@ -8,12 +8,12 @@
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var TOPICS=[
-    {id:'limits',key:'limits-progress-v1',total:130,title:'Пределы'},
-    {id:'derivatives',key:'deriv-progress-v1',total:116,title:'Производные'},
-    {id:'integrals',key:'integrals-progress-v1',total:161,title:'Интегралы'}
+    {id:'limits',key:'limits-progress-v1',total:140,title:'Пределы'},
+    {id:'derivatives',key:'deriv-progress-v1',total:130,title:'Производные'},
+    {id:'integrals',key:'integrals-progress-v1',total:165,title:'Интегралы'}
   ];
   if(typeof Courses!=='undefined') Courses.forEach(function(c){
-    TOPICS.push({id:c.id, key:c.id+'-progress-v1', title:c.title, total:3*c.lessons.length});
+    TOPICS.push({id:c.id, key:c.id+'-progress-v1', title:c.title, total:Practice.count*c.lessons.length});
   });
   function plural(n,one,few,many){var a=n%10,b=n%100;return a===1&&b!==11?one:(a>=2&&a<=4&&(b<12||b>14)?few:many)}
   function solved(t){

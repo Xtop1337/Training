@@ -82,10 +82,6 @@ h3{font-size:17px;margin:22px 0 8px}
 sup{font-size:.68em;line-height:0}
 sup .fr{font-size:.85em}
 .why{font-family:"Golos Text",system-ui,sans-serif;font-size:13px;color:var(--muted);margin-left:6px}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.dots button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
-.dots button.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
-.dots button[aria-current="true"]{border-color:var(--ink);border-width:2px}
 .ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ansrow label{font-family:"STIX Two Text",serif;font-size:20px;white-space:nowrap}
 input.ans{font:19px/1.3 "STIX Two Text",serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);flex:1 1 220px;min-width:0}
@@ -1352,6 +1348,53 @@ probs:[
 {type:'expr',y:'ln(x+sqrt(x^2+1))',q:'y = ln(x + √(x² + 1))',hint:'Пример из разбора — без подглядывания.',sol:[`${F('1','√(x² + 1)')}.`],ans:'1/sqrt(x^2+1)'}
 ]}
 ];
+// Добавляем в конец, чтобы сохранить старые номера и прогресс.
+TOPICS[1].probs.push({type:'expr',y:'7x^4-5cos(x)+3/x',ans:'28x^3+5sin(x)-3/x^2',hint:'Запиши последнее слагаемое как 3x⁻¹.',sol:[
+  'Дифференцируй сумму по частям. Производная 7x⁴ равна 28x³.',
+  'Два минуса при дифференцировании −5cos x дают плюс. Ответ равен 28x³ + 5sin x − 3/x².']});
+TOPICS[2].probs.push({type:'expr',y:'(x^2+2)*cos(x)',ans:'2x*cos(x)-(x^2+2)*sin(x)',hint:'Два зависящих от x множителя требуют правила произведения.',sol:[
+  'Для u = x² + 2 и v = cos x получаем u′ = 2x и v′ = −sin x.',
+  'Сложи u′v и uv′. Получится 2x cos x − (x² + 2)sin x.']});
+TOPICS[3].probs.push({type:'expr',y:'ln(1+4x^2)',ans:'8x/(1+4x^2)',hint:'Производная ln u равна u′/u.',sol:[
+  'Внутренняя функция u = 1 + 4x² имеет производную 8x.',
+  'Подставь в формулу и получи 8x/(1 + 4x²).']});
+TOPICS[4].probs.push({type:'expr',y:'e^(cos(2x+1))',ans:'-2sin(2x+1)*e^(cos(2x+1))',hint:'Начни с экспоненты, затем перейди к косинусу и линейной функции.',sol:[
+  'Внешняя экспонента сохраняется. Умножь её на производную cos(2x + 1).',
+  'Производная косинуса равна −2sin(2x + 1). Ответ равен −2sin(2x + 1) · exp(cos(2x + 1)).']});
+TOPICS[5].probs.push({type:'expr',y:'arctg(2x-3)',ans:'2/(1+(2x-3)^2)',hint:'Для arctg u используй u′/(1 + u²).',sol:[
+  'Внутри арктангенса стоит 2x − 3 с производной 2.',
+  'В знаменателе возведи в квадрат всё выражение. Ответ равен 2/(1 + (2x − 3)²).']});
+TOPICS[6].probs.push(
+  {type:'expr',y:'(x+2)^x',ans:'(x+2)^x*(ln(x+2)+x/(x+2))',hint:'При x > −2 запиши ln y = x ln(x + 2).',sol:[
+    'Продифференцируй произведение справа. Получишь y′/y = ln(x + 2) + x/(x + 2).',
+    'Умножь обе части на y. Ответ равен (x + 2)ˣ · (ln(x + 2) + x/(x + 2)).']},
+  {type:'num',q:'y = (x² + 3)ˣ. Найди y′(0).',ans:'ln(3)',hint:'У логарифма y получается произведение x и ln(x² + 3).',sol:[
+    'y′/y = ln(x² + 3) + 2x²/(x² + 3).',
+    'При x = 0 имеем y = 1. Второе слагаемое исчезает, поэтому y′(0) = ln 3.']});
+TOPICS[7].probs.push(
+  {type:'num',q:'На кривой x² + xy + y² = 7 найди y′ в точке (1, 2).',ans:'-4/5',hint:'При дифференцировании xy учти, что y зависит от x.',sol:[
+    '2x + y + xy′ + 2yy′ = 0. Собери слагаемые с y′.',
+    '(x + 2y)y′ = −2x − y. В заданной точке 5y′ = −4, откуда y′ = −4/5.']},
+  {type:'num',q:'Кривая задана уравнением x³ + y² = 12. Найди y′ в точке (2, −2).',ans:'3',hint:'Производная y² по x равна 2yy′.',sol:[
+    '3x² + 2yy′ = 0, значит y′ = −3x²/(2y).',
+    'Подставь x = 2 и y = −2. Получишь −12/(−4) = 3.']});
+TOPICS[8].probs.push(
+  {type:'num',q:'x = t² + 1, y = 2t³ − t. Найди dy/dx при t = 2.',ans:'23/4',hint:'Раздели производную y по t на производную x по t.',sol:[
+    'dx/dt = 2t, dy/dt = 6t² − 1.',
+    'В точке t = 2 получаем 4 и 23. Наклон равен 23/4.']},
+  {type:'num',q:'x = 3cos t, y = 2sin t. Найди dy/dx при t = π/4.',ans:'-2/3',hint:'При π/4 синус и косинус равны.',sol:[
+    'Производные по параметру равны −3sin t и 2cos t.',
+    'В отношении 2cos t/(−3sin t) равные множители сокращаются. Получаем −2/3.']});
+TOPICS[10].probs.push({type:'num',q:'Найди угловой коэффициент нормали к y = x³ − x в точке x = 2.',ans:'-1/11',hint:'Произведение конечных угловых коэффициентов перпендикулярных прямых равно −1.',sol:[
+  'Производная 3x² − 1 в точке 2 даёт наклон касательной 11.',
+  'Нормаль перпендикулярна касательной. Её наклон равен −1/11.']});
+TOPICS[11].probs.push(
+  {type:'expr',y:'(x^3-8)/(x-2)',ans:'2x+2',hint:'Примени формулу разности кубов.',sol:[
+    'Для x ≠ 2 сократи общий множитель x − 2. Получится x² + 2x + 4.',
+    'Производная равна 2x + 2. В исходной точке разрыва x = 2 она не определена.']},
+  {type:'expr',y:'(sin(x)+cos(x))^2',ans:'2cos(2x)',hint:'Раскрой квадрат и используй формулу двойного угла.',sol:[
+    'Сумма квадратов синуса и косинуса равна 1, а удвоенное произведение равно sin(2x).',
+    'Дифференцируй 1 + sin(2x). Получишь 2cos(2x).']});
 if(typeof module!=='undefined')module.exports={TOPICS};
 
 </script>
@@ -1413,7 +1456,7 @@ document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>openMode(b.d
 function openTopic(t){state.mode='topic';state.t=t;state.tab='theory';state.i=0;render();main.scrollIntoView({block:'start'})}
 function openMode(m){state.mode=m;render();main.scrollIntoView({block:'start'})}
 
-function render(){renderNav();({exam:renderExam,calc:renderCalc,gen:renderGen,topic:renderTopic})[state.mode]()}
+function render(){if(state.mode!=='topic')TopicPicker.updateMode();renderNav();({exam:renderExam,calc:renderCalc,gen:renderGen,topic:renderTopic})[state.mode]()}
 
 function renderTopic(){
   const T=TOPICS[state.t];
@@ -1431,14 +1474,16 @@ function renderTopic(){
     <div class="navrow"><span></span><button class="btn primary" id="toPr">Решать задачи</button></div>`;
     $('#toPr').onclick=()=>{state.tab='prac';renderTopic()};
   }else{
-    body.innerHTML=`<div class="dots">${T.probs.map((_,i)=>`<button data-i="${i}" class="${done[key(state.t,i)]?'ok':''}" aria-current="${i===state.i}" aria-label="Задача ${i+1}">${i+1}</button>`).join('')}</div><div id="card"></div>
+    body.innerHTML=`${Studio.dots(T.probs.length,state.i+1)}<div id="card"></div>
     <div class="navrow"><button class="btn ghost" id="prev" ${state.i===0?'disabled':''}>Предыдущая</button>
     <button class="btn" id="next">${state.i<T.probs.length-1?'Следующая задача':(state.t<TOPICS.length-1?'Следующая тема':'К контрольной')}</button></div>`;
-    body.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{state.i=+b.dataset.i;renderTopic()});
+    const mark=()=>Studio.markDots(body,n=>done[key(state.t,n-1)]);
+    mark();
+    body.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{state.i=+b.dataset.n-1;renderTopic()});
     $('#prev').onclick=()=>{state.i--;renderTopic()};
     $('#next').onclick=()=>{if(state.i<T.probs.length-1){state.i++;renderTopic()}else if(state.t<TOPICS.length-1){openTopic(state.t+1)}else startExam()};
     renderProblem($('#card'),T.probs[state.i],{label:`Задача ${state.i+1}`,onResult:ok=>{if(ok){done[key(state.t,state.i)]=true;save();renderNav();
-      const d=body.querySelector(`.dots button[data-i="${state.i}"]`);if(d)d.classList.add('ok')}}});
+      mark()}}});
   }
   TopicPicker.action();
 }

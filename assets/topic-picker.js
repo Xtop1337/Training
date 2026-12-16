@@ -93,7 +93,13 @@ const TopicPicker=(()=>{
     const result=p.ans?`<div class="answer">Ответ &nbsp; ${DX.R(DX.parse(p.ans))}${p.type==='int'?' + C':''}</div>`:'';
     return method(p)+output+result;
   }
+  function updateMode(){
+    const topic=g.topic===undefined?'':'&topic='+g.topic;
+    history.replaceState(null,'',state.mode==='gen'?'?mode=gen'+topic:location.pathname);
+  }
   function action(){
+    const task=state.tab==='prac'?'&task='+(state.i+1):'';
+    history.replaceState(null,'','?topic='+state.t+task);
     const b=document.createElement('button');
     b.className='btn ghost';
     b.textContent='Перемешать задачи темы';
@@ -104,11 +110,16 @@ const TopicPicker=(()=>{
     const params=new URLSearchParams(location.search);
     const n=Number(params.get('topic'));
     if(Number.isInteger(n)&&TOPICS[n])state.t=n;
+    const task=Number(params.get('task'));
+    if(Number.isInteger(task)&&TOPICS[state.t].probs[task-1]){
+      state.tab='prac';
+      state.i=task-1;
+    }
     if(params.get('mode')==='gen'){
       state.mode='gen';
       if(params.has('topic')&&Number.isInteger(n)&&TOPICS[n])Object.assign(g,{topic:n,queue:[]});
     }
     render();
   }
-  return {pick,setup,action,start,score,explain,method};
+  return {pick,setup,action,updateMode,start,score,explain,method};
 })();

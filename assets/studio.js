@@ -100,6 +100,19 @@ const Studio=(()=>{
     score(solved(),streak());time();
   }
   setInterval(time,1000);
-  return {sidebar,materials,score,setup};
+  // Общая нумерация на экране начинается с единицы, ключи старых курсов — с нуля.
+  function dots(count,current){
+    const buttons=Array.from({length:count},(_,i)=>
+      `<button type="button" data-n="${i+1}" aria-current="${current===i+1}">${i+1}</button>`);
+    return `<div class="dots" role="group" aria-label="Задачи темы">${buttons.join('')}</div>`;
+  }
+  function markDots(container,isSolved){
+    for(const button of container.querySelectorAll('.dots button')){
+      const n=Number(button.dataset.n),ok=!!isSolved(n);
+      button.classList.toggle('ok',ok);
+      button.setAttribute('aria-label',`Задача ${n}, ${ok?'решена':'не решена'}`);
+    }
+  }
+  return {sidebar,materials,score,setup,dots,markDots};
 })();
 

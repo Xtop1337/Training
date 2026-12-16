@@ -57,7 +57,7 @@
 .classroom select option,.drawing select option,.filter-line option{background:var(--bg);color:var(--ink)}
 #subject,#lessonSearch,#lessonMobile{font-size:14px}
 #lessonList{display:grid;gap:4px;max-height:51vh;overflow:auto;scrollbar-width:thin}
-#lessonList button{display:grid;grid-template-columns:18px minmax(0,1fr) 26px;align-items:center;gap:7px;
+#lessonList button{display:grid;grid-template-columns:18px minmax(0,1fr) 36px;align-items:center;gap:7px;
   text-align:left;background:none;border:none;border-radius:12px;cursor:pointer;font:500 14px/1.4 var(--f-body);padding:10px 8px;color:var(--ink);overflow-wrap:anywhere}
 #lessonList small{color:var(--muted);font-variant-numeric:tabular-nums}
 #lessonList small:last-child{text-align:right}
@@ -74,7 +74,8 @@
 .paper .note,.drawing .note{font-size:14px;line-height:1.5;color:var(--muted)}
 .paper .tabs{padding-bottom:16px;border-bottom:1px solid var(--edge)}
 .study-row [aria-pressed=true],.drawing [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-.study-row .solved::after{content:'✓'}
+#lessonList small.done{color:var(--mint);font-weight:600}
+.practice-nav #next{margin-left:auto}
 .paper .lq-btn:disabled,.drawing .lq-btn:disabled{opacity:.55;cursor:default;transform:none}
 .paper>.lq-btn,.paper section>.lq-btn,#task>.lq-btn{justify-self:start}
 .equation,.problem,.paper details,#extra{padding:17px 20px;border-radius:18px;background:var(--fill);overflow-wrap:anywhere}

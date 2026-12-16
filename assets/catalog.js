@@ -81,7 +81,7 @@
       <div class="topic__top"><div><p class="topic__step">Раздел ${i+4}</p><h3 class="topic__title">${c.title}</h3></div>
       <div class="topic__glyph" style="--tint:${tint}" aria-hidden="true">${c.icon}</div></div>
       <p class="topic__covers">${c.description}</p>
-      <ul class="facts"><li>${n} тем</li><li>${3*n} ${3*n===24?'задачи':'задач'}</li><li>контрольная</li></ul>
+      <ul class="facts"><li>${n} тем</li><li>${Practice.count*n} задач</li><li>контрольная</li></ul>
       <div class="progress"><div class="progress__bar"><i></i></div><span class="progress__txt"></span></div>
       <div class="topic__actions"><a class="lq-btn lq-btn--primary topic__go" href="${target}">Открыть тренажёр</a></div>
       <div class="doclinks"><a href="index.html?sheet=${c.id}#materials">Шпаргалка и разборы ↗</a></div>
