@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body data-page="study">
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -41,27 +42,32 @@
 
 <div class="page wrap classroom">
   <header class="study-head">
-    <div><a href="index.html#trainers">← Все тренажёры</a><h1 class="h2" id="subjectTitle"></h1></div>
+    <div><h1 class="h2" id="subjectTitle"></h1></div>
     <div class="progress"><span class="progress__txt" id="totalDone"></span>
       <div class="progress__bar"><i id="doneBar"></i></div></div>
   </header>
   <aside class="glass" data-sheen>
     <div class="tools">
-      <label class="eyebrow" for="subject">Раздел</label><select id="subject"></select>
-      <div class="study-row"><button class="lq-btn lq-btn--sm" id="generator">∞ Генератор</button>
-        <button class="lq-btn lq-btn--sm" id="exam">Контрольная</button></div>
+      <button id="calculator"><span class="ic" id="calcIcon">=</span><span>Калькулятор с решением<small>измени числа в примере и получи шаги</small></span></button>
+      <button id="generator"><span class="ic">∞</span><span>Генератор задач<small>бесконечная практика, 3 уровня</small></span></button>
     </div>
+    <label class="section-choice">Раздел<select id="subject"></select></label>
     <div class="outline">
       <input type="search" id="lessonSearch" aria-label="Поиск по темам" placeholder="Поиск по темам">
       <nav id="lessonList" aria-label="Темы"></nav>
       <select id="lessonMobile" aria-label="Выбрать тему"></select>
     </div>
-    <div class="side-docs"><a id="sheet" class="lq-btn" href="index.html#materials">Шпаргалка и разборы ↗</a></div>
+    <div class="side-head">Материалы</div>
+    <div class="side-docs"></div>
+    <div class="side-actions"><button class="lq-btn lq-btn--primary" id="exam">Контрольная: 10 задач</button>
+      <button class="lq-btn" id="clearCourse">Сбросить прогресс</button></div>
   </aside>
   <main class="glass paper" id="main" data-sheen tabindex="-1"></main>
 </div>
 <script src="assets/courses.js"></script>
 <script src="assets/practice.js"></script>
+<script src="assets/studio.js"></script>
+<script src="assets/coach.js"></script>
 <script src="assets/course.js"></script>
 <footer class="sitefoot">
   <span>Training · тренажёры по высшей математике</span>

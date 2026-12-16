@@ -16,13 +16,35 @@
   const options=(active,progress=false)=>lessons.map((l,i)=>
     `<option value="${i}" ${i===active?'selected':''}>${l.title}${progress?' · '+solved(i)+'/3':''}</option>`).join('');
   const question=p=>`<div class="problem">${p.question}</div>`;
-  const steps=p=>`<ol class="steps-list">${p.steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
-    <p class="equation">Ответ &nbsp; ${p.answers.map(Practice.display).join(' · ')}</p>`;
+  function steps(p,l){
+    const i=lessons.indexOf(l);
+    const {labels,check}=Coach.get(id,i);
+    return `<div class="why"><strong>Как выбрать метод</strong><p>${l.theory}</p>
+      <div class="equation">${l.formula}</div></div>
+      <ol class="steps-list">${p.steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
+      <div class="equation">${p.answers.map((v,j)=>labels[j]+' = '+Practice.display(v)).join(' · ')}</div>
+      <div class="why verify"><strong>Как проверить ответ</strong><p>${check}</p></div>`;
+  }
   document.title=title+' · Training';
   $('subjectTitle').textContent=title;
-  $('subject').innerHTML=Courses.map(c=>`<option value="${c.id}" ${c===course?'selected':''}>${c.title}</option>`).join('');
-  $('subject').onchange=e=>location.assign('course.html?id='+e.target.value);
-  $('sheet').href='index.html?sheet='+id+'#materials';
+  Studio.sidebar(id);
+  $('calculator').onclick=()=>open('calc');
+  let resetTimer;
+  $('clearCourse').onclick=()=>{
+    const b=$('clearCourse');
+    if(!resetTimer){
+      b.textContent='Подтвердить сброс раздела';
+      resetTimer=setTimeout(()=>{b.textContent='Сбросить прогресс';resetTimer=null},4000);
+      return;
+    }
+    clearTimeout(resetTimer);resetTimer=null;
+    done={};
+    try{localStorage.removeItem(key)}catch{}
+    window.TrainerBridge.onSave?.(done);
+    b.textContent='Сбросить прогресс';
+    variant=1;
+    open('theory',false);
+  };
   $('lessonSearch').oninput=paint;
   $('lessonMobile').onchange=e=>choose(+e.target.value);
   $('lessonList').onclick=e=>{
@@ -36,7 +58,8 @@
     $('totalDone').textContent='Решено '+n+' из '+lessons.length*3+' задач';
     $('doneBar').style.width=100*n/(lessons.length*3)+'%';
     const search=$('lessonSearch').value.toLowerCase().trim().replaceAll('ё','е');
-    const inLesson=!['gen','exam'].includes(tab);
+    const inLesson=!['gen','exam','calc'].includes(tab);
+    $('calculator').setAttribute('aria-pressed',tab==='calc');
     $('lessonList').innerHTML=lessons.map((l,i)=>l.title.toLowerCase().replaceAll('ё','е').includes(search)?
       `<button data-lesson="${i}" aria-current="${i===index&&inLesson}"><small>${i+1}</small>
       <span>${l.title}</span><small>${solved(i)===3?'✓':solved(i)+'/3'}</small></button>`:'').join('')||'<p>Нет совпадений</p>';
@@ -57,6 +80,7 @@
     history.replaceState(null,'',link(index)+(mode==='gen'?'&mode=gen&mix='+Number(!single):''));
     if(tab==='gen')random();
     else if(tab==='exam')startExam();
+    else if(tab==='calc')calculator();
     else render();
     paint();
     if(scroll)main.scrollIntoView({block:'start'});
@@ -75,7 +99,7 @@
       $('example').onclick=()=>open('example');
     }else if(tab==='example'){
       const ex=Practice.fixed(l,0);
-      body.innerHTML=question(ex)+steps(ex)+btn('Решить самостоятельно','practice',true);
+      body.innerHTML=question(ex)+steps(ex,l)+btn('Решить самостоятельно','practice',true);
       $('practice').onclick=()=>open('practice');
     }else{
       problem=Practice.fixed(l,variant);
@@ -93,25 +117,56 @@
       task();
     }
   }
+  function calculator(){
+    const l=lessons[index];
+    const values=[2,3,4];
+    const ref=l.task(...values).question;
+    const enabled=values.map((v,i)=>[v+1,v+2].some(x=>l.task(...values.map((y,j)=>i===j?x:y)).question!==ref));
+    main.innerHTML=`<p class="eyebrow">${title}</p><h2>Калькулятор с решением</h2>
+      <label>Задача<select id="calcLesson">${options(index)}</select></label>
+      <p class="note">Выбери тип задачи и меняй параметры от 2 до 9. Условие обновится сразу. В некоторых формулах один параметр меняет несколько чисел.</p>
+      <div class="study-row answers">${values.map((v,i)=>enabled[i]?`<label>Параметр ${'abc'[i]}<input type="number" min="2" max="9" step="1" inputmode="numeric" id="param${i}" value="${v}"></label>`:'').join('')}</div>
+      <div id="calcQuestion" aria-live="polite"></div>
+      <div class="study-row">${btn('Рассчитать по шагам','calculate',true)}${btn('Другие числа','shuffle')}</div>
+      <section id="calcResult"></section>`;
+    $('calcLesson').onchange=e=>{index=+e.target.value;open('calc',false)};
+    function preview(){
+      $('calcResult').innerHTML='';
+      const p=values.map((v,i)=>enabled[i]?Number($('param'+i).value):v);
+      const valid=p.every(x=>Number.isInteger(x)&&x>=2&&x<=9);
+      $('calculate').disabled=!valid;
+      $('calcQuestion').innerHTML=valid?question(l.task(...p)):'Введи целые числа от 2 до 9.';
+      return valid?l.task(...p):null;
+    }
+    values.forEach((v,i)=>{if(enabled[i])$('param'+i).oninput=preview});
+    $('shuffle').onclick=()=>{
+      values.forEach((v,i)=>{
+        if(enabled[i]){
+          const input=$('param'+i);
+          input.value=2+((input.validity.valid && input.value ? Number(input.value) : v)-1+Math.floor(Math.random()*7))%8;
+        }
+      });
+      preview();
+    };
+    $('calculate').onclick=()=>{const p=preview();if(p)$('calcResult').innerHTML=steps(p,l)};
+    preview();
+  }
   function random(){
     problem=last=Practice.generate(single?[lessons[index]]:lessons,level,last);
     main.innerHTML=`<p class="eyebrow">${title}</p><h2>Генератор задач</h2>
-      <div class="gen-select"><label>Тема<select id="genLesson"><option value="">Все темы вперемешку</option>${options(single?index:-1)}</select></label>
-      <label>Числа<select id="level"><option>Небольшие</option><option>Средние</option><option>Крупные</option></select></label></div>
-      <div class="study-row"><span id="score"></span><span class="timer" id="timer"></span></div>
+      <div id="runControls"></div>
       <a href="${link(lessons.indexOf(problem.lesson))}">${problem.lesson.title}</a><div id="task"></div>${btn('Новая задача','next',true)}`;
-    $('genLesson').onchange=e=>{
-      single=e.target.value!=='';
-      if(single)index=+e.target.value;
-      open('gen',false);
-    };
-    $('level').selectedIndex=level;
-    $('level').onchange=e=>{level=e.target.selectedIndex;random()};
+    Studio.setup({
+      node:$('runControls'),level,selected:single?index:'',
+      options:'<option value="">Все темы вперемешку</option>'+options(single?index:-1),
+      levelText:['Небольшие числа. Формула перед глазами.','Больше вариантов. Открывай подсказку по необходимости.','Крупные числа и дроби. Для точного ответа используй обычную дробь.'][level],
+      setTopic:value=>{single=value!=='';if(single)index=+value;open('gen',false)},
+      setLevel:value=>{level=value;random()},
+      solved:()=>total,streak:reset=>reset?(streak=0):streak
+    });
     $('next').onclick=random;
-    score();
     task();
   }
-  function score(){$('score').textContent='Решено '+total+' · подряд '+streak}
   function startExam(){
     const pool=lessons.flatMap((l,i)=>[1,2,3].map(n=>({i,n})));
     for(let i=pool.length-1;i>0;i--){
@@ -127,7 +182,7 @@
     if(k===exam.list.length){
       main.innerHTML=`<p class="eyebrow">Контрольная · ${duration()}</p><h2>Верно ${exam.results.filter(Boolean).length} из ${k}</h2>
         ${exam.list.map(({i,n},j)=>`<details><summary>${exam.results[j]?'✓':'✗'} ${j+1}. ${lessons[i].title}</summary>
-          ${question(Practice.fixed(lessons[i],n))}${steps(Practice.fixed(lessons[i],n))}</details>`).join('')}
+          ${question(Practice.fixed(lessons[i],n))}${steps(Practice.fixed(lessons[i],n),lessons[i])}</details>`).join('')}
         ${btn('Ещё один вариант','repeat')}`;
       $('repeat').onclick=startExam;
       return;
@@ -146,23 +201,25 @@
   setInterval(tick,1000);
   function task(){
     const p=problem,test=tab==='exam';
+    const i=test?exam.list[exam.results.length].i:tab==='gen'?lessons.indexOf(p.lesson):index;
+    const l=lessons[i],{labels,check:verification}=Coach.get(id,i);
     if(!test)started=Date.now();
     tick();
     let tried=false,seen=false,finished=false;
-    $('task').innerHTML=question(p)+`<div class="study-row answers">
-      ${p.answers.map((_,i)=>`<label>Ответ${p.answers.length>1?' '+(i+1):''}<input class="ans" autocomplete="off" placeholder="Число или дробь"></label>`).join('')}
+    $('task').innerHTML=(tab==='gen'&&level===0?'<div class="given-rule">'+l.formula+'</div>':'')+question(p)+`<div class="study-row answers">
+      ${p.answers.map((_,i)=>`<label>${labels[i]}<input class="ans" autocomplete="off" placeholder="Число или дробь"></label>`).join('')}
       ${btn('Проверить','chk',true)}</div>
       <small class="note">Можно ввести −2, 0,75 или 3/4. Для периодической дроби используй обычную дробь.</small>
       <div class="fb" role="status"></div>
-      ${test?'':`<div class="study-row">${btn('Подсказка','hint')}${btn('Показать решение','solve')}</div><div id="extra" hidden></div>`}`;
+      ${test?'':`<div class="study-row">${btn('Подсказка','hint')}${btn('Подробное решение','solve')}</div><div id="extra" hidden></div>`}`;
     const fields=Array.from(main.querySelectorAll('.ans')),fb=main.querySelector('.fb');
     if(!test){
-      $('hint').onclick=()=>{$('extra').hidden=false;$('extra').innerHTML=p.steps[0]};
+      $('hint').onclick=()=>{$('extra').hidden=false;$('extra').innerHTML='<div class="given-rule">'+l.formula+'</div>'+p.steps[0]};
       $('solve').onclick=()=>{
         seen=true;
         $('extra').hidden=false;
-        $('extra').innerHTML=steps(p);
-        if(tab==='gen'&&!finished){streak=0;score()}
+        $('extra').innerHTML=steps(p,l);
+        if(tab==='gen'&&!finished){streak=0;Studio.score(total,streak)}
       };
     }
     fields.forEach((field,i)=>field.onkeydown=e=>{
@@ -185,16 +242,17 @@
       if(tab==='gen'){
         if(ok)total++;
         streak=ok&&!tried&&!seen?streak+1:0;
-        score();
+        Studio.score(total,streak,ok);
       }
       tried=true;
       if(!test&&!ok)return;
       finished=true;
       $('chk').disabled=true;
       fields.forEach(f=>f.disabled=true);
-      if(!test)$('timer').removeAttribute('id');
+      if(!test&&$('timer'))$('timer').removeAttribute('id');
+      if(ok&&!test&&!seen)fb.textContent='Верно! '+verification;
       if(ok&&tab!=='gen'){
-        const {i,n}=test?exam.list[exam.results.length]:{i:index,n:variant};
+        const n=test?exam.list[exam.results.length].n:variant;
         done[i+'-'+n]=true;
         try{localStorage.setItem(key,JSON.stringify(done))}catch{}
         window.TrainerBridge.onSave?.(done);

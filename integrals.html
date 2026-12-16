@@ -161,18 +161,20 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 <link rel="stylesheet" href="assets/trainer.css">
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body data-page="trainer" data-topic="integrals">
 <!-- Training: фон и верхняя панель сайта -->
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<header class="sitebar">
+<header class="sitebar sitebar--home">
   <div class="sitebar__in glass" data-sheen>
-    <a class="brand" href="index.html" aria-label="Training, на главную"><span class="brand__mark">∫</span><span class="brand__name">Training</span></a>
-    <nav class="seg-nav seg-nav--topics" aria-label="Тренажёры">
+    <a class="brand" href="index.html#trainers" aria-label="Training, на главную"><span class="brand__mark">∫</span><span class="brand__name">Training</span></a>
+    <nav class="seg-nav" aria-label="Разделы">
       <span class="seg-nav__drop" aria-hidden="true"></span>
-      <a href="limits.html" title="Пределы"><span class="g" aria-hidden="true">lim</span><span class="t">Пределы</span></a>
-      <a href="derivatives.html" title="Производные"><span class="g" aria-hidden="true">y′</span><span class="t">Производные</span></a>
-      <a href="integrals.html" aria-current="page" title="Интегралы"><span class="g" aria-hidden="true">∫</span><span class="t">Интегралы</span></a>
+      <a href="index.html#trainers" data-view="trainers" ><span class="t-long">Тренажёры</span><span class="t-short">Темы</span></a>
+      <a href="index.html#materials" data-view="materials"><span class="t-long">Материалы</span><span class="t-short">PDF</span></a>
+      <a href="index.html#updates" data-view="updates"><span class="t-long">Обновления</span><span class="t-short">Новое</span></a>
+      <a href="index.html#about" data-view="about">О сайте</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" data-mode="system" aria-label="Тема: как в системе" title="Тема: как в системе">
       <svg class="i i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
@@ -194,11 +196,11 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
       <button data-mode="calc"><span class="ic">∫</span><span>Калькулятор с решением<small>введи любой интеграл — получи шаги</small></span></button>
       <button data-mode="gen"><span class="ic">∞</span><span>Генератор задач<small>бесконечная практика, 3 уровня</small></span></button>
     </div>
+    <label class="section-choice">Раздел<select id="subject"></select></label>
     <div class="navhead">Темы</div>
     <nav aria-label="Темы"><ol id="nav"></ol></nav>
     <select class="mob" id="mob" aria-label="Тема"></select>
     <!-- Training: материалы к теме -->
-    <a class="lq-btn lq-btn--sm all-topics" href="index.html#trainers">Все тренажёры ↗</a>
     <div class="side-head">Материалы</div>
     <div class="side-docs">
       <a class="doc-link" href="index.html?sheet=integrals#materials">Шпаргалка с самопроверкой ↗</a>
@@ -3116,7 +3118,7 @@ function renderProblem(el,P,opt){
   if(hb)hb.onclick=()=>{if(!extra.querySelector('.hint'))extra.insertAdjacentHTML('afterbegin',`<div class="panel hint"><h4>Подсказка</h4>${P.hint}</div>`)};
   el.querySelector('#solB').onclick=showSol;
   const ab=el.querySelector('#autoB');
-  if(ab)ab.onclick=()=>{if(!extra.querySelector('.auto'))extra.insertAdjacentHTML('beforeend',`<div class="panel auto"><h4>Пошаговый разбор (сделан автоматически)</h4><div class="steps">${autoSteps(P)}</div></div>`)};
+  if(ab)ab.onclick=()=>{if(!extra.querySelector('.auto'))extra.insertAdjacentHTML('beforeend',`<div class="panel auto"><h4>Пошаговый разбор (сделан автоматически)</h4><div class="steps">${TopicPicker.explain(P,()=>autoSteps(P))}</div></div>`)};
 }
 
 /* ---------- калькулятор ---------- */
@@ -3160,7 +3162,7 @@ function calcRun(){
     const val=r.L.k==='fin'?DX.R(r.L.N):'расходится';
     out.innerHTML=`<h3>Ответ</h3><div class="answer"><div class="big">${head} = ${val}</div>
       ${r.L.k==='fin'?`<div class="plain">≈ ${fmtNum(r.L.v)}${r.numeric!==undefined?(r.verified?' · проверено численно (метод Симпсона): '+fmtNum(r.numeric):' · <b style="color:var(--bad)">внимание: численная проверка даёт '+fmtNum(r.numeric)+' — ответ под вопросом</b>'):''}</div>`:''}</div>
-      <h3>Решение по шагам</h3><div class="steps">${INT.itemsHTML(defSteps(r))}</div>${checkBlock('num',r)}`;
+      <h3>Решение по шагам</h3>${TopicPicker.method({f:C.src,def:!!C.a})}<div class="steps">${INT.itemsHTML(defSteps(r))}</div>${checkBlock('num',r)}`;
     bindCheck('num',r);return;
   }
   const r=INT.integrate(f);
@@ -3169,7 +3171,7 @@ function calcRun(){
     <div class="plain">в строку: <span id="pl">${DX.R(r.F,'text').replace(/</g,'&lt;')} + C</span></div>
     <div class="plain">Проверка: производная ответа совпадает с подынтегральной функцией ✓</div>
     <div class="actions" style="margin-top:8px"><button class="btn sm ghost" id="cp">Скопировать ответ</button></div></div>
-    <h3>Решение по шагам</h3><div class="steps">${INT.itemsHTML(r.items)}</div>${checkBlock('int',r)}`;
+    <h3>Решение по шагам</h3>${TopicPicker.method({f:C.src,def:!!C.a})}<div class="steps">${INT.itemsHTML(r.items)}</div>${checkBlock('int',r)}`;
   $('#cp').onclick=()=>{const t=DX.R(r.F,'text')+' + C';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#cp').textContent='Скопировано'},()=>{})};
   bindCheck('int',r);
 }
@@ -3227,12 +3229,10 @@ function renderGen(){
   const G=state.gen;if(!G.cur)G.cur=TopicPicker.pick();
   const P=G.cur;
   main.innerHTML=`<div class="lect">Бесконечная практика</div><h2>Генератор задач</h2>
-  <div class="row" style="margin-top:-4px"><span class="stat">Уровень:</span><div class="seg" id="lv">${[['1','простой'],['2','средний'],['3','сложный']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${G.lvl===+k}" style="font-family:'Golos Text',sans-serif;font-size:14px">${l}</button>`).join('')}</div>
-  <span class="stat">Решено подряд: <b id="st">${G.streak}</b> · всего: <b id="sv">${G.solved}</b></span></div>
+  <div id="runControls"></div>
   <div id="card" style="margin-top:18px"></div>
   <div class="navrow"><span></span><button class="btn primary" id="nx">Новая задача</button></div>`;
   if(TopicPicker.setup())return;
-  main.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{G.lvl=+b.dataset.l;G.cur=TopicPicker.pick();renderGen()});
   $('#nx').onclick=()=>{G.cur=TopicPicker.pick();renderGen()};
   const card=$('#card');
   card.innerHTML=`<div class="lect">${P.def?'Вычисли интеграл':'Найди первообразную'}</div><div class="q">${P.q}</div>
@@ -3241,16 +3241,16 @@ function renderGen(){
     <div class="fb" id="fb"></div>
     <div class="actions"><button class="btn ghost" id="hintB">С чего начать?</button><button class="btn ghost" id="solB">Показать решение</button></div><div id="extra"></div>`;
   const inp=$('#ans'),fb=$('#fb'),extra=$('#extra');const upd=livePreview(inp,$('#pv'),'',P.def?'num':'fn');bindKeys(card,inp,upd);
-  let counted=false,peeked=false;
-  const run=()=>{const v=inp.value.trim();if(!v){fb.className='fb bad';fb.textContent='Введи ответ.';return}
+  let counted=false,peeked=false,tried=false;
+  const run=()=>{if(counted)return;const v=inp.value.trim();if(!v){fb.className='fb bad';fb.textContent='Введи ответ.';return}
     let ok;try{ok=P.def?Math.abs(DX.ev(DX.parse(stripC(v)),{})-P.res.L.v)<1e-6*Math.max(1,Math.abs(P.res.L.v)):INT.sameLoose(DX.deriv(DX.parse(stripC(v))),DX.S(DX.parse(P.f)))}catch(e){fb.className='fb bad';fb.textContent=e.message;return}
     fb.className='fb '+(ok?'ok':'bad');
-    if(ok){fb.textContent=peeked?'Верно (после просмотра решения в серию не идёт).':'Верно! Жми «Новая задача».';if(!counted){counted=true;G.solved++;G.streak=peeked?0:G.streak+1;$('#st').textContent=G.streak;$('#sv').textContent=G.solved}}
-    else{fb.textContent='Не совпадает.';G.streak=0;$('#st').textContent=0}};
+    if(ok){fb.textContent=peeked?'Верно (после просмотра решения в серию не идёт).':'Верно! Жми «Новая задача».';if(!counted){counted=true;G.solved++;G.streak=peeked||tried?0:G.streak+1;TopicPicker.score(true);inp.disabled=true;$('#chk').disabled=true}}
+    else{fb.textContent='Не совпадает.';tried=true;G.streak=0;TopicPicker.score()}};
   $('#chk').onclick=run;inp.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
   const steps=P.def?defSteps(P.res):P.res.items;
-  $('#hintB').onclick=()=>{if(extra.querySelector('.hint'))return;const first=P.def?(P.res.anti.items[0]):steps[0];extra.insertAdjacentHTML('afterbegin',`<div class="panel hint"><h4>С чего начать</h4><div class="steps"><ol><li>${first.text}</li></ol></div></div>`)};
-  $('#solB').onclick=()=>{peeked=true;if(extra.querySelector('.auto'))return;extra.insertAdjacentHTML('beforeend',`<div class="panel auto"><h4>Решение</h4><div class="steps">${INT.itemsHTML(steps)}</div>${P.def?'':`<p class="stat">Ответ: ${DX.R(P.res.F)} + C</p>`}</div>`)};
+  $('#hintB').onclick=()=>{if(extra.querySelector('.hint'))return;const first=P.res.anti?.items?.[0]||steps[0];extra.insertAdjacentHTML('afterbegin',`<div class="panel hint"><h4>С чего начать</h4><div class="steps"><ol><li>${first.text}</li></ol></div></div>`)};
+  $('#solB').onclick=()=>{peeked=true;if(!counted){G.streak=0;TopicPicker.score()}if(extra.querySelector('.auto'))return;extra.insertAdjacentHTML('beforeend',`<div class="panel auto"><h4>Решение</h4>${TopicPicker.method(P)}<div class="steps">${INT.itemsHTML(steps)}</div>${P.def?'':`<p class="stat">Ответ: ${DX.R(P.res.F)} + C</p>`}</div>`)};
 }
 
 /* ---------- контрольная ---------- */
@@ -3284,6 +3284,8 @@ $('#resetBtn').onclick=()=>{if(confirm('Сбросить отметки о ре�
 window.TrainerBridge={key:KEY,mode:()=>state.mode==='gen' && state.gen.topic!==undefined?'topic':state.mode,genTask:()=>state.gen.cur,onSave:null,
   setDone(d){done=d||{};try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render()}};
 </script>
+<script src="assets/studio.js"></script>
+<script>Studio.sidebar("integrals")</script>
 <script src="assets/topic-picker.js"></script>
 <script>TopicPicker.start()</script>
 <!-- Training: подвал и общий скрипт сайта -->

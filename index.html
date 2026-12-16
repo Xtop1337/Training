@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/study.css">
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body data-page="home">
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -207,10 +208,10 @@
   <section class="view" data-view="materials" aria-label="Материалы" hidden>
     <div class="section-head">
       <div>
-        <p class="eyebrow">13 шпаргалок · 6 файлов PDF</p>
+        <p class="eyebrow">13 разделов · 26 файлов PDF</p>
         <h2 class="h2">Шпаргалки и разборы</h2>
       </div>
-      <p class="lead">Выбери раздел, найди нужную формулу и раскрой пример. На печать попадут отобранные темы и открытые разборы.</p>
+      <p class="lead">Выбери раздел, найди нужную формулу и раскрой пример. Для каждого раздела есть два PDF. Можно также распечатать только найденные темы и открытые разборы.</p>
     </div>
 
     <div class="sheet-access glass"><div id="sheets">
@@ -220,9 +221,11 @@
         <button class="lq-btn" id="expand">Показать все разборы</button>
         <button class="lq-btn lq-btn--primary" id="printSheet">Печать / PDF</button>
       </div>
+      <div class="quick-files" id="sheetFiles"></div>
       <h3 id="sheetTitle"></h3><div id="sheetBody"></div>
     </div></div>
-    <h3 class="h3">Исходные шпаргалки и подробные разборы в PDF</h3>
+    <div class="section-head pdf-heading"><h3 class="h2">Библиотека PDF</h3>
+      <label>Раздел <select id="pdfFilter"></select></label></div>
     <div class="mat-grid">
       <article class="mat glass" data-sheen>
         <div class="mat__head"><div class="topic__glyph" style="--tint:var(--blob-a)" aria-hidden="true">lim</div><h3>Пределы</h3></div>
@@ -303,15 +306,26 @@
     </div>
 
     <div class="release-clock glass">
-      <div><p class="eyebrow">С выхода последней версии</p><b>Training 2.0</b></div>
+      <div><p class="eyebrow">С выхода последней версии</p><b>Training 2.1</b></div>
       <div id="elapsed" role="timer" aria-label="Время с выхода версии"></div>
     </div>
     <div class="releases">
-      <article class="release glass release--latest" data-sheen data-version="2.0">
+      <article class="release glass release--latest" data-sheen data-version="2.1">
+        <header class="release__head"><span class="release__ver">v2.1</span>
+          <time class="release__date" datetime="2026-12-16T16:28:17Z">16 декабря 2026</time>
+          <span class="release__now">Последняя</span>
+        </header>
+        <h3 class="release__title">Сборники задач и практика по шагам</h3>
+        <ul class="release__list">
+          <li><span class="tag tag--new">Новое</span><span>20 новых PDF. Для каждого раздела можно скачать шпаргалку и сборник с разборами.</span></li>
+          <li><span class="tag tag--better">Улучшено</span><span>Общая навигация, выбор цели в генераторе, таймер и подробная проверка решения.</span></li>
+        </ul>
+      </article>
+      <article class="release glass" data-sheen data-version="2.0">
         <header class="release__head">
           <span class="release__ver">v2.0</span>
           <time class="release__date" datetime="2026-12-16T11:54:57Z">16 декабря 2026</time>
-          <span class="release__now">Последняя</span>
+
         </header>
         <h3 class="release__title">Новые разделы и редактор векторов</h3>
         <ul class="release__list">
@@ -455,7 +469,7 @@
           <div class="stat"><b>13</b><span>тренажёров</span></div>
           <div class="stat"><b>121</b><span>тема</span></div>
           <div class="stat"><b>641</b><span>задач с проверкой</span></div>
-          <div class="stat"><b>6</b><span>PDF-материалов</span></div>
+          <div class="stat"><b>26</b><span>PDF-материалов</span></div>
         </div>
       </div>
     </div>
@@ -470,6 +484,8 @@
 <script src="assets/courses.js"></script>
 <script src="assets/practice.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="assets/studio.js"></script>
+<script>Studio.materials()</script>
 <script src="assets/site.js"></script>
 <script src="assets/auth.js"></script>
 </body>
