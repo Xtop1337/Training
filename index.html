@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Training</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Тренажёры по матанализу: пределы, производные и интегралы. Теория, задачи с проверкой, калькуляторы с пошаговым решением и шпаргалки в PDF.">
+<meta name="description" content="Высшая математика от линейной алгебры до теории вероятностей. Теория, задачи с проверкой, калькуляторы с пошаговым решением и шпаргалки в PDF.">
 <meta name="theme-color" content="#E8EDF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080C1B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/glass.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/study.css">
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -44,12 +45,12 @@
   <section class="view" data-view="trainers" aria-label="Тренажёры">
     <div class="hero">
       <div class="hero__text">
-        <p class="eyebrow">Матанализ · 43 темы · 407 задач</p>
-        <h1 class="hero__title">Прорешай матанализ <span class="liquid-word">по шагам</span></h1>
-        <p class="hero__lead">Три тренажёра: пределы, производные и интегралы. В каждом теория, разобранные примеры, задачи с проверкой ответа, калькулятор с пошаговым решением и бесконечный генератор задач.</p>
+        <p class="eyebrow">Высшая математика · 121 тема</p>
+        <h1 class="hero__title">Математика <span class="liquid-word">по шагам</span></h1>
+        <p class="hero__lead">Выбери тему, посмотри решение по шагам и проверь себя на похожей задаче. В 13 тренажёрах собрана 641 задача с проверкой ответа.</p>
         <div class="hero__cta">
-          <a class="lq-btn lq-btn--primary" href="limits.html">Начать с пределов</a>
-          <a class="lq-btn" href="#materials">Шпаргалки в PDF</a>
+          <a class="lq-btn lq-btn--primary" href="course.html?id=linear">Начать с матриц</a>
+          <a class="lq-btn" href="vectors.html">Редактор векторов ↗</a>
         </div>
         <p class="hero__note" id="heroNote">Можно без регистрации. Прогресс сохраняется в браузере.</p>
       </div>
@@ -58,6 +59,23 @@
         <div class="lens__head"><span class="lens__label">Пример из тренажёра</span></div>
         <div class="lens__stage">
           <div class="ex is-on">
+            <span class="ex__tag">Векторы · правило треугольника</span>
+            <svg viewBox="0 0 340 145" role="img" aria-label="Сумма векторов (3, 1) и (2, 2)">
+              <defs><pattern id="preview-grid" width="36" height="36" patternUnits="userSpaceOnUse" x="64" y="18"><path d="M0 36V0H36" fill="none" stroke="currentColor" opacity=".19"/></pattern></defs>
+              <rect width="340" height="145" rx="14" fill="url(#preview-grid)"/>
+              <path d="M16 126H318M64 142V6" stroke="currentColor" opacity=".45"/>
+              <g stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                <path stroke="var(--accent)" d="M64 126L172 90l-10 10m10-10-14-2"/>
+                <path stroke="var(--mint)" d="M172 90L244 18l-4 14m4-14-14 4"/>
+                <path stroke="var(--coral)" d="M64 126L244 18l-7 11m7-11-13 1"/>
+              </g>
+              <g fill="currentColor" font-family="serif" font-size="16">
+                <text x="94" y="54">a + b</text><text x="143" y="114">a (3, 1)</text><text x="225" y="66">b (2, 2)</text><text x="43" y="119">0</text>
+              </g>
+            </svg>
+            <div class="ex__ans">a + b = (3 + 2, 1 + 2) = (5, 3)</div>
+          </div>
+          <div class="ex" aria-hidden="true">
             <span class="ex__tag">Пределы · эквивалентности</span>
             <div class="ex__q m"><span class="lim">lim<sub>x→0</sub></span> <span class="fr"><span>sin 3<i>x</i></span><span>tg 5<i>x</i></span></span></div>
             <ol class="ex__steps">
@@ -87,27 +105,36 @@
         </div>
         <div class="lens__foot">
           <div class="lens__dots" role="group" aria-label="Выбор примера">
-            <button type="button" aria-pressed="true" aria-label="Пример: предел"></button>
+            <button type="button" aria-pressed="true" aria-label="Сложение векторов"></button>
+            <button type="button" aria-pressed="false" aria-label="Пример: предел"></button>
             <button type="button" aria-pressed="false" aria-label="Пример: производная"></button>
             <button type="button" aria-pressed="false" aria-label="Пример: интеграл"></button>
           </div>
-          <span class="note">Такие шаги строит калькулятор</span>
+          <span class="note">Примеры из тем курса</span>
         </div>
       </figure>
     </div>
 
     <div class="section-head">
       <div>
-        <p class="eyebrow">По порядку курса</p>
+        <p class="eyebrow">Каталог · 13 разделов</p>
         <h2 class="h2">Тренажёры</h2>
       </div>
     </div>
 
+    <div class="filter-line">
+      <input id="findCourse" type="search" aria-label="Найти тему" placeholder="Найти тему, например метод Гаусса">
+      <select id="courseFilter" aria-label="Показать разделы">
+        <option value="all">Все разделы</option><option value="started">Начатые</option>
+        <option value="new">Новые тренажёры</option><option value="base">Матанализ с калькулятором</option>
+      </select>
+      <span class="note" id="found" role="status"></span>
+    </div>
     <div class="cards">
       <article class="topic glass" data-topic="limits" data-sheen style="--tint:var(--blob-a)">
         <div class="topic__top">
           <div>
-            <p class="topic__step">Часть 1</p>
+            <p class="topic__step">Раздел 1</p>
             <h3 class="topic__title">Пределы</h3>
           </div>
           <div class="topic__glyph" aria-hidden="true">lim</div>
@@ -128,12 +155,12 @@
       <article class="topic glass" data-topic="derivatives" data-sheen style="--tint:var(--blob-b)">
         <div class="topic__top">
           <div>
-            <p class="topic__step">Часть 2</p>
+            <p class="topic__step">Раздел 2</p>
             <h3 class="topic__title">Производные</h3>
           </div>
           <div class="topic__glyph" aria-hidden="true">y′</div>
         </div>
-        <p class="topic__sub">От таблицы до «монстров»</p>
+        <p class="topic__sub">От таблицы до сложных функций</p>
         <p class="topic__covers">Сложные функции, логарифмическое дифференцирование, неявные и параметрические функции, касательная и нормаль.</p>
         <ul class="facts"><li><b>13</b> тем</li><li><b>116</b> задач</li><li>калькулятор</li><li>генератор</li></ul>
         <div class="progress"><div class="progress__bar"><i></i></div><span class="progress__txt">Ещё не начато · 116 задач</span></div>
@@ -149,7 +176,7 @@
       <article class="topic glass" data-topic="integrals" data-sheen style="--tint:var(--blob-c)">
         <div class="topic__top">
           <div>
-            <p class="topic__step">Часть 3</p>
+            <p class="topic__step">Раздел 3</p>
             <h3 class="topic__title">Интегралы</h3>
           </div>
           <div class="topic__glyph" aria-hidden="true">∫</div>
@@ -171,8 +198,8 @@
     <div class="features glass" data-sheen>
       <div class="feat"><span class="feat__ic" aria-hidden="true">≡</span><h3>Теория, разбор, практика</h3><p>В каждой теме коротко о правилах, пример, разобранный по шагам, и задачи с подсказками.</p></div>
       <div class="feat"><span class="feat__ic" aria-hidden="true">✓</span><h3>Проверка ответа</h3><p>Ответ вводится как в калькуляторе: 3/5, e^2, sqrt(3)/2. Строка «читаю как» показывает, как он понят.</p></div>
-      <div class="feat"><span class="feat__ic" aria-hidden="true">=</span><h3>Калькулятор с решением</h3><p>Введи любой предел, функцию или интеграл и получи решение по шагам с численной проверкой.</p></div>
-      <div class="feat"><span class="feat__ic" aria-hidden="true">∞</span><h3>Генератор и контрольная</h3><p>Бесконечные задачи трёх уровней и контрольная из 10 случайных задач без подсказок.</p></div>
+      <div class="feat"><span class="feat__ic" aria-hidden="true">=</span><h3>Калькулятор с решением</h3><p>В первых трёх разделах можно ввести своё выражение и увидеть ход вычислений.</p></div>
+      <div class="feat"><span class="feat__ic" aria-hidden="true">∞</span><h3>Генератор и контрольная</h3><p>Выбери тему, перемешай задачи или пройди контрольную без подсказок.</p></div>
     </div>
   </section>
 
@@ -180,12 +207,22 @@
   <section class="view" data-view="materials" aria-label="Материалы" hidden>
     <div class="section-head">
       <div>
-        <p class="eyebrow">6 файлов PDF</p>
+        <p class="eyebrow">13 шпаргалок · 6 файлов PDF</p>
         <h2 class="h2">Шпаргалки и разборы</h2>
       </div>
-      <p class="lead">Шпаргалку удобно распечатать и держать рядом во время решения. Разбор объясняет тему с нуля: порядок действий, примеры и типичные ошибки.</p>
+      <p class="lead">Выбери раздел, найди нужную формулу и раскрой пример. На печать попадут отобранные темы и открытые разборы.</p>
     </div>
 
+    <div class="sheet-access glass"><div id="sheets">
+      <div class="filter-line">
+        <select id="chooseSheet" aria-label="Выбери шпаргалку"></select>
+        <input id="findSheet" type="search" placeholder="Найти формулу или тему" aria-label="Поиск в шпаргалке">
+        <button class="lq-btn" id="expand">Показать все разборы</button>
+        <button class="lq-btn lq-btn--primary" id="printSheet">Печать / PDF</button>
+      </div>
+      <h3 id="sheetTitle"></h3><div id="sheetBody"></div>
+    </div></div>
+    <h3 class="h3">Исходные шпаргалки и подробные разборы в PDF</h3>
     <div class="mat-grid">
       <article class="mat glass" data-sheen>
         <div class="mat__head"><div class="topic__glyph" style="--tint:var(--blob-a)" aria-hidden="true">lim</div><h3>Пределы</h3></div>
@@ -262,15 +299,32 @@
         <p class="eyebrow">Что изменилось</p>
         <h2 class="h2">Обновления</h2>
       </div>
-      <p class="lead">Новые возможности и исправления, свежие сверху. Если нашёл ошибку, напиши авторам на GitHub.</p>
+      <p class="lead">Время указано в твоём часовом поясе. Счётчик показывает, сколько прошло с выхода последней версии.</p>
     </div>
 
+    <div class="release-clock glass">
+      <div><p class="eyebrow">С выхода последней версии</p><b>Training 2.0</b></div>
+      <div id="elapsed" role="timer" aria-label="Время с выхода версии"></div>
+    </div>
     <div class="releases">
-      <article class="release glass release--latest" data-sheen data-version="1.3">
+      <article class="release glass release--latest" data-sheen data-version="2.0">
+        <header class="release__head">
+          <span class="release__ver">v2.0</span>
+          <time class="release__date" datetime="2026-12-16T11:54:57Z">16 декабря 2026</time>
+          <span class="release__now">Последняя</span>
+        </header>
+        <h3 class="release__title">Новые разделы и редактор векторов</h3>
+        <ul class="release__list">
+          <li><span class="tag tag--new">Новое</span><span>10 тренажёров, 78 тем и 234 задачи. В каждой теме есть пример с разбором и подсказки.</span></li>
+          <li><span class="tag tag--new">Новое</span><span>В <a href="vectors.html">редакторе векторов</a> можно соединять стрелки на сетке, менять координаты и сохранять рисунок в SVG.</span></li>
+          <li><span class="tag tag--better">Улучшено</span><span>Поиск по темам, выбор темы в генераторе и печатные шпаргалки с разборами.</span></li>
+        </ul>
+      </article>
+      <article class="release glass" data-sheen data-version="1.3">
         <header class="release__head">
           <span class="release__ver">v1.3</span>
-          <time class="release__date" datetime="2026-11-09">9 ноября 2026</time>
-          <span class="release__now">Сейчас</span>
+          <time class="release__date" datetime="2026-11-09T15:29:09Z">9 ноября 2026</time>
+
         </header>
         <h3 class="release__title">Профиль и обновления</h3>
         <ul class="release__list">
@@ -284,8 +338,8 @@
       <article class="release glass" data-sheen data-version="1.2">
         <header class="release__head">
           <span class="release__ver">v1.2</span>
-          <time class="release__date" datetime="2026-11-09">9 ноября 2026</time>
-          
+          <time class="release__date" datetime="2026-11-09T15:03:41Z">9 ноября 2026</time>
+
         </header>
         <h3 class="release__title">Сайт в интернете</h3>
         <ul class="release__list">
@@ -298,8 +352,8 @@
       <article class="release glass" data-sheen data-version="1.1">
         <header class="release__head">
           <span class="release__ver">v1.1</span>
-          <time class="release__date" datetime="2026-11-08">8 ноября 2026</time>
-          
+          <time class="release__date" datetime="2026-11-08T15:58:02Z">8 ноября 2026</time>
+
         </header>
         <h3 class="release__title">Аккаунты</h3>
         <ul class="release__list">
@@ -310,8 +364,8 @@
       <article class="release glass" data-sheen data-version="1.0">
         <header class="release__head">
           <span class="release__ver">v1.0</span>
-          <time class="release__date" datetime="2026-11-08">8 ноября 2026</time>
-          
+          <time class="release__date" datetime="2026-11-08T14:18:14Z">8 ноября 2026</time>
+
         </header>
         <h3 class="release__title">Запуск</h3>
         <ul class="release__list">
@@ -334,7 +388,7 @@
 
     <div class="about">
       <div class="about__main glass" data-sheen>
-        <p><b>Training</b> — сайт для прорешки тем по математическому анализу. Здесь три тренажёра: пределы, производные и интегралы. В них 43 темы с теорией и разобранными примерами, 407 задач с проверкой ответа, калькуляторы с пошаговым решением, генераторы задач и шпаргалки в PDF.</p>
+        <p><b>Training</b> помогает освоить высшую математику. В каждом разделе есть теория, разборы и проверка ответов. Можно начать с матриц, повторить математический анализ или перейти к вероятностям. В <a href="vectors.html">редакторе векторов</a> можно собрать собственный рисунок.</p>
 
         <div>
           <h3 class="h3">Как заниматься</h3>
@@ -352,7 +406,7 @@
           <ul class="codechips" aria-label="Примеры записи">
             <li>3/5</li><li>e^2</li><li>sqrt(3)/2</li><li>ln(x)</li><li>sin(3x)</li><li>pi/4</li><li>inf</li>
           </ul>
-          <p class="note">Набирай с клавиатуры или кнопками под полем: дробь, степень, корень, функции. Строка «читаю как» сразу показывает, как понята запись, так что опечатку видно до проверки.</p>
+          <p class="note">В новых темах используй числа и дроби, для каждой координаты есть своё поле. В тренажёрах по пределам, производным и интегралам набирай с клавиатуры или кнопками под полем: дробь, степень, корень, функции. Строка «читаю как» сразу показывает, как понята запись, так что опечатку видно до проверки.</p>
         </div>
 
         <div>
@@ -398,9 +452,9 @@
         </div>
 
         <div class="stats glass" data-sheen>
-          <div class="stat"><b>3</b><span>тренажёра</span></div>
-          <div class="stat"><b>43</b><span>темы</span></div>
-          <div class="stat"><b>407</b><span>задач с проверкой</span></div>
+          <div class="stat"><b>13</b><span>тренажёров</span></div>
+          <div class="stat"><b>121</b><span>тема</span></div>
+          <div class="stat"><b>641</b><span>задач с проверкой</span></div>
           <div class="stat"><b>6</b><span>PDF-материалов</span></div>
         </div>
       </div>
@@ -409,10 +463,13 @@
 </main>
 
 <footer class="sitefoot">
-  <span>Training · тренажёры по матанализу</span>
+  <span>Training · тренажёры по высшей математике</span>
   <span>Сделали <a href="https://github.com/Xtop1337" target="_blank" rel="noopener">Xtop1337</a> и <a href="https://github.com/il1mated" target="_blank" rel="noopener">il1mated</a> · <a href="https://github.com/Xtop1337/Training" target="_blank" rel="noopener">исходный код</a></span>
 </footer>
 
+<script src="assets/courses.js"></script>
+<script src="assets/practice.js"></script>
+<script src="assets/catalog.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/auth.js"></script>
 </body>

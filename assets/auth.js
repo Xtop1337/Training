@@ -53,7 +53,8 @@
   const TOKEN_KEY = 'training-auth-token';                // токен сессии после входа
   const GUEST_GEN_KEY = 'training-guest-generated';       // задачи из генератора, решённые без входа
   const UNSENT_KEY = 'training-progress-unsent';          // прогресс, который ещё не дошёл до сервера
-  const PROGRESS_KEYS = ['limits-progress-v1', 'deriv-progress-v1', 'integrals-progress-v1'];
+  const PROGRESS_KEYS = ['limits-progress-v1', 'deriv-progress-v1', 'integrals-progress-v1',
+  "linear-progress-v1", "vectors-progress-v1", "calculus-progress-v1", "multiple-progress-v1", "physics-progress-v1", "ode-progress-v1", "series-progress-v1", "complex-progress-v1", "analytic-progress-v1", "probability-progress-v1"];
 
   // Мост к тренажёру: его создаёт сам тренажёр (limits.html и др.), на главной его нет
   const bridge = window.TrainerBridge || null;
@@ -812,11 +813,12 @@
   }
 
   // Материалы и PDF: без входа размыты и закрыты замком
-  const LOCKED_SELECTOR = '.mat .doc, .doclinks, .side-docs';
+  const LOCKED_SELECTOR = '.mat .doc, .doclinks, .side-docs, .sheet-access';
   function paintLocks() {
     const locked = isGuest();
     document.querySelectorAll(LOCKED_SELECTOR).forEach(function (box) {
       box.classList.toggle('is-locked', locked);
+      if(box.classList.contains('sheet-access')) box.querySelector('#sheets').inert=locked;
       box.querySelectorAll('a').forEach(function (a) {
         if (locked) { a.setAttribute('tabindex', '-1'); a.setAttribute('aria-hidden', 'true'); }
         else { a.removeAttribute('tabindex'); a.removeAttribute('aria-hidden'); }
@@ -846,7 +848,7 @@
     const note = $('progressNote');
     if (hero) hero.textContent = user
       ? 'Прогресс сохраняется в твоём аккаунте.'
-      : 'Без входа — ' + GUEST_LIMIT + ' задач и калькулятор. С аккаунтом — всё остальное и прогресс на любом устройстве.';
+      : 'Без входа — ' + GUEST_LIMIT + ' задач. Теория, калькуляторы и редактор векторов доступны всем.';
     if (note) note.textContent = user
       ? 'Отметки о решённых задачах хранятся в твоём аккаунте: войди на любом устройстве, и прогресс будет на месте.'
       : 'Без входа отметки хранятся только в этом браузере, а решить можно ' + GUEST_LIMIT + ' задач. После регистрации они перенесутся в аккаунт и будут видны на любом устройстве.';

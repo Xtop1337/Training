@@ -127,7 +127,8 @@ NICKNAME_PATTERN = r"[A-Za-z0-9][A-Za-z0-9_.-]{2,19}"
 AVATAR_MAX_BYTES = 80_000
 
 # Ключи прогресса тренажёров — те же, что в localStorage на сайте
-PROGRESS_KEYS = ["limits-progress-v1", "deriv-progress-v1", "integrals-progress-v1"]
+PROGRESS_KEYS = ["limits-progress-v1", "deriv-progress-v1", "integrals-progress-v1",
+  "linear-progress-v1", "vectors-progress-v1", "calculus-progress-v1", "multiple-progress-v1", "physics-progress-v1", "ode-progress-v1", "series-progress-v1", "complex-progress-v1", "analytic-progress-v1", "probability-progress-v1"]
 PROGRESS_MAX_ITEMS = 1000
 
 # Как отправляются письма — по первому заданному способу:

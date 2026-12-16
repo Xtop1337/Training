@@ -1,0 +1,180 @@
+/* Навигация по материалам и тренажёры используют общие цвета glass.css. */
+.filter-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-line input[type=search]{flex:1 1 250px;max-width:620px}
+.filter-line select{flex:0 1 290px;max-width:100%}
+.filter-line .note{font-size:14px;color:var(--muted)}
+.topic__title,.mat__head h3{font-size:clamp(18px,1.65vw,22px);line-height:1.26;overflow-wrap:anywhere;hyphens:auto}
+.topic__top .topic__glyph{width:58px;height:58px;font-size:24px}
+.topic__top>div:first-child,.mat__head>h3{min-width:0}
+.topic__go{padding:10px 15px;font-size:14px}
+.topic__actions{gap:6px}
+.topic__actions .lq-btn--sm{padding:10px 13px}
+.lesson-menu{font-size:14px}
+.lesson-menu summary{cursor:pointer;color:var(--accent);font-weight:500}
+.lesson-menu>div{display:grid;gap:7px;margin:10px 0 4px}
+.lesson-menu a{text-decoration:none;color:var(--ink);padding:4px 8px;border-left:2px solid var(--edge)}
+.lesson-menu a:hover{color:var(--accent);border-color:currentColor}
+.cards:has(details[open]){align-items:start}
+.ex svg{width:100%;max-height:163px}
+.hero .lens{margin:0}
+.release-clock{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:860px;padding:22px}
+.release-clock b{font:600 24px var(--f-display)}
+#elapsed{display:flex;flex-wrap:wrap;gap:9px}
+#elapsed span{display:grid;gap:2px;min-width:68px;text-align:center;padding:8px 12px;border-radius:16px;background:var(--well);font-size:13px;color:var(--muted)}
+#elapsed strong{font:600 24px var(--f-body);color:var(--accent);font-variant-numeric:tabular-nums}
+.sheet-access{padding:22px;min-width:0}
+.sheet-access.is-locked{max-height:215px;overflow:hidden}
+.sheet-access.is-locked #sheets{display:none}
+.sheet-access.is-locked{min-height:150px}
+.sheet-access.is-locked .lock-veil__text{opacity:1}
+#sheetTitle{font:600 22px var(--f-display);margin:22px 0 16px}
+#sheetBody{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.sheet-row{padding:20px;background:var(--well);border-radius:18px;overflow-wrap:anywhere;line-height:1.6}
+.sheet-row h4{margin:0 0 12px;font:600 18px var(--f-body)}
+.sheet-row summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.sheet-row details{border-block:1px solid var(--edge);padding:10px 0;margin-bottom:10px}
+.sheet-row ol{padding-left:1.5em}
+.sheet-row li{margin-bottom:6px}
+.sheet-row .equation{font-size:20px}
+.sheet-row a,.study-head a{font-size:14px;text-decoration:none;font-weight:500}
+.classroom,.drawing{display:grid;gap:22px;align-items:start;grid-template-columns:300px minmax(0,1fr);padding-bottom:50px}
+.study-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.study-head>div{min-width:0;overflow-wrap:anywhere}
+.study-head .progress{width:min(240px,100%);margin:0}
+.classroom aside,.drawing aside{padding:19px;min-width:0}
+.classroom aside,.outline,.tools,.paper,.paper section,#task,.drawing aside,.board-panel,.board-tools{display:grid;gap:16px}
+.tools,.outline{gap:9px}
+.tools .study-row{gap:5px}
+.tools .lq-btn{padding:10px 11px;font-size:13px;flex:auto}
+.classroom .guest-note{margin:0}
+.study-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.study-row .lq-btn{min-height:39px}
+.study-row .timer{margin-left:auto;font:600 15px var(--f-body);font-variant-numeric:tabular-nums;color:var(--accent)}
+.classroom :is(select,input),.drawing :is(select,input:not([type=checkbox])),.filter-line :is(select,input){
+  width:100%;min-width:0;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--fill);border:1px solid var(--edge);border-radius:13px}
+.classroom select,.drawing select,.filter-line select{cursor:pointer}
+.classroom select option,.drawing select option,.filter-line option{background:var(--bg);color:var(--ink)}
+#subject,#lessonSearch,#lessonMobile{font-size:14px}
+#lessonList{display:grid;gap:4px;max-height:51vh;overflow:auto;scrollbar-width:thin}
+#lessonList button{display:grid;grid-template-columns:18px minmax(0,1fr) 26px;align-items:center;gap:7px;
+  text-align:left;background:none;border:none;border-radius:12px;cursor:pointer;font:500 14px/1.4 var(--f-body);padding:10px 8px;color:var(--ink);overflow-wrap:anywhere}
+#lessonList small{color:var(--muted);font-variant-numeric:tabular-nums}
+#lessonList small:last-child{text-align:right}
+#lessonList button:hover{background:var(--fill)}
+#lessonList button[aria-current=true]{background:var(--fill-hover);box-shadow:inset 0 0 0 1px var(--edge);color:var(--accent)}
+#lessonMobile{display:none}
+.classroom .side-docs a{width:100%}
+.classroom .side-docs.is-locked{min-height:76px}
+.paper{padding:clamp(20px,3vw,38px);min-width:0;gap:20px;line-height:1.65;font-size:17px}
+.paper:focus{outline:none}
+.paper :is(section,#task,.gen-select,label,details),.tools,.outline,.board-tools{min-width:0}
+.paper p,.drawing p{margin:0}
+.paper h2{font:600 clamp(21px,2.35vw,32px)/1.25 var(--f-display);margin:-8px 0 0;overflow-wrap:anywhere}
+.paper .note,.drawing .note{font-size:14px;line-height:1.5;color:var(--muted)}
+.paper .tabs{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+.study-row [aria-pressed=true],.drawing [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.study-row .solved::after{content:'✓'}
+.paper .lq-btn:disabled,.drawing .lq-btn:disabled{opacity:.55;cursor:default;transform:none}
+.paper>.lq-btn,.paper section>.lq-btn,#task>.lq-btn{justify-self:start}
+.equation,.problem,.paper details,#extra{padding:17px 20px;border-radius:18px;background:var(--fill);overflow-wrap:anywhere}
+.equation{font:600 clamp(20px,2.2vw,26px)/1.5 var(--f-math);text-align:center;background:color-mix(in oklab,var(--accent) 10%,var(--fill));color:var(--ink)}
+.problem{font-size:19px;font-weight:500;line-height:1.75}
+.paper .steps-list{gap:15px;line-height:1.65;overflow-wrap:anywhere}
+.paper .steps-list>li{align-items:start}
+.paper .steps-list>li>span{min-width:0}
+.paper summary{cursor:pointer}
+.paper details[open] .problem,.paper details[open] .equation,#extra .equation{margin-top:14px}
+.math-matrix{display:inline-table;vertical-align:middle;border-inline:2px solid currentColor;border-radius:10px;margin:.25em;padding:0 .15em;font:20px/1.4 var(--f-math)}
+.math-matrix>span{display:table-row}
+.math-matrix b{display:table-cell;padding:0 .35em;text-align:center;font-weight:400}
+.gen-select{display:grid;grid-template-columns:minmax(0,2fr) minmax(145px,1fr);gap:14px}
+.gen-select label,.answers label,.drawing label{font-size:14px;font-weight:500;display:grid;gap:5px}
+.answers{align-items:end}
+.answers label{flex:1 1 136px;max-width:260px}
+.fb:empty{display:none}
+.fb{padding:10px 14px;border-radius:13px;background:var(--fill);font-size:16px}
+.fb.ok{border-left:4px solid var(--mint)}
+.fb.bad{border-left:4px solid var(--coral)}
+.drawing{grid-template-columns:minmax(0,1fr) 300px}
+.board-panel{padding:18px;min-width:0}
+.history{margin-left:auto}
+.history .lq-btn:not(.lq-btn--sm){font:22px/1 var(--f-body);padding:8px 13px}
+#plane{border:1px solid var(--edge);border-radius:18px;overflow:hidden;background:var(--well);line-height:0}
+#board{width:100%;touch-action:none;user-select:none;cursor:crosshair;color:var(--ink)}
+#board [data-i]{cursor:grab}
+#board [data-i]:active{cursor:grabbing}
+.controls{gap:10px 17px}
+.controls label{display:flex;align-items:center;cursor:pointer}
+.controls input{width:17px;height:17px;margin:0 1px;accent-color:var(--accent)}
+.coordinates{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.board-tools .h3{margin:0}
+#colors button{cursor:pointer;border:4px solid transparent;width:32px;height:32px;border-radius:50%;background:var(--swatch);background-clip:padding-box}
+#colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--swatch)}
+.board-stats{display:grid;grid-template-columns:auto 1fr auto;gap:10px}
+.board-stats div{background:var(--fill);padding:10px 14px;display:grid;border-radius:15px}
+.board-stats span{font-size:13px;color:var(--muted)}
+.board-stats strong{font-size:18px;overflow-wrap:anywhere}
+.board-tools .lq-btn{flex:auto}
+#vectorList{display:grid;max-height:215px;overflow:auto;gap:6px}
+#vectorList button{display:flex;gap:6px;justify-content:space-between;cursor:pointer;padding:10px;background:var(--well);
+  color:var(--ink);font:14px var(--f-body);border:1px solid var(--edge);border-radius:12px;border-left:5px solid var(--line-color);text-align:left}
+#vectorList [aria-pressed=true]{background:var(--fill-hover);box-shadow:inset 0 0 0 1px var(--line-color)}
+#status:empty{display:none}
+@media(max-width:860px){
+  .classroom,.drawing{grid-template-columns:minmax(0,1fr);gap:15px}
+  .classroom aside{gap:12px;padding:15px}
+  .classroom .guest-note{order:5}
+  #lessonList,#lessonSearch,.outline .eyebrow{display:none}
+  #lessonMobile{display:block}
+  .classroom .tools{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .tools .eyebrow{display:none}
+  .study-head .progress{width:100%}
+  .paper{gap:15px}
+  .drawing aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #sheetBody{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .hero{gap:15px}
+  .hero__text{gap:11px}
+  .hero .lens{display:none}
+  .view{gap:18px}
+  #elapsed{gap:4px;width:100%}
+  #elapsed span{flex:auto;min-width:43px;padding:6px}
+  #elapsed strong{font-size:20px}
+  .filter-line select{flex:1 1 200px}
+  .topic,.mat,.sheet-access,.sheet-row{padding:16px}
+}
+@media(max-width:600px){
+  .classroom .tools,.gen-select,.drawing aside{grid-template-columns:minmax(0,1fr)}
+  .paper{padding:17px;font-size:16px}
+  .paper .problem,.paper .equation{padding:13px;font-size:17px}
+  .paper .tabs{gap:5px}
+  .paper .tabs .lq-btn{font-size:14px;padding:8px 11px;flex:auto}
+  .paper .steps-list li{gap:6px;grid-template-columns:29px minmax(0,1fr)}
+  .paper .steps-list li::before{width:26px;height:26px}
+  .classroom .guest-note{grid-template-columns:1fr auto;gap:6px;align-items:center;padding:8px}
+  .classroom .guest-note .guest-note__bar{display:none}
+  .classroom .guest-note p{font-size:12px}
+  .classroom .guest-note .lq-btn{font-size:12px;padding:9px}
+  .drawing .lq-btn{font-size:13px;padding:10px 12px}
+  .board-panel{padding:10px;gap:12px}
+  .board-stats{gap:5px}
+  .board-stats div{padding:8px}
+  .board-stats strong{font-size:15px}
+  .board-stats span{font-size:12px}
+  .history{margin-left:0}
+  .history .lq-btn:not(.lq-btn--sm){padding:7px 12px}
+}
+@media print{
+  @page{margin:14mm}
+  body:has(.view[data-view=materials]:not([hidden])){background:white;color:black;font:11pt/1.35 sans-serif}
+  body:has(.view[data-view=materials]:not([hidden]))>:not(main),
+  .view[data-view=materials]>:not(.sheet-access),#sheets .filter-line,#sheets a,#sheets summary,.sheet-access::before,.sheet-access::after{display:none!important}
+  .view[data-view=materials],.sheet-access,#sheetBody{display:block;animation:none;box-shadow:none;backdrop-filter:none;background:white;padding:0}
+  .sheet-row{break-inside:avoid;padding:10pt 0;border-top:1px solid #aaa;border-radius:0;background:white}
+  .sheet-row h4{font-size:13pt;margin:0 0 5pt}
+  .sheet-row .equation{font-size:13pt;text-align:left;padding:2pt 0;color:black;background:white}
+  .sheet-row p,.sheet-row ol{margin:4pt 0}
+  .sheet-row details{border:0;padding:0;margin:0}
+}

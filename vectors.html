@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Редактор векторов · Training</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Высшая математика · теория, пошаговые примеры и задачи с проверкой.">
+<meta name="theme-color" content="#E8EDF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080C1B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/glass.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/auth.css">
+<script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/study.css">
+</head>
+<body data-page="study">
+<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="sitebar sitebar--home">
+  <div class="sitebar__in glass" data-sheen>
+    <a class="brand" href="index.html#trainers" aria-label="Training, на главную"><span class="brand__mark">∫</span><span class="brand__name">Training</span></a>
+    <nav class="seg-nav" aria-label="Разделы">
+      <span class="seg-nav__drop" aria-hidden="true"></span>
+      <a href="index.html#trainers" data-view="trainers" ><span class="t-long">Тренажёры</span><span class="t-short">Темы</span></a>
+      <a href="index.html#materials" data-view="materials"><span class="t-long">Материалы</span><span class="t-short">PDF</span></a>
+      <a href="index.html#updates" data-view="updates"><span class="t-long">Обновления</span><span class="t-short">Новое</span></a>
+      <a href="index.html#about" data-view="about">О сайте</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" data-mode="system" aria-label="Тема: как в системе" title="Тема: как в системе">
+      <svg class="i i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
+      <svg class="i i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page drawing">
+  <header class="study-head">
+    <div><a href="index.html#trainers">← Все тренажёры</a><h1 class="h2">Редактор векторов</h1></div>
+    <div class="study-row"><a class="lq-btn" href="course.html?id=vectors">Теория и задачи</a>
+    <button class="lq-btn lq-btn--primary" id="download">Скачать SVG ↓</button></div>
+  </header>
+  <section class="glass board-panel">
+    <div class="study-row">
+      <div class="study-row" id="modes" aria-label="Режим">
+        <button class="lq-btn" data-mode="draw" aria-pressed="true">Рисовать</button>
+        <button class="lq-btn" data-mode="edit" aria-pressed="false">Перемещать</button>
+      </div>
+      <div class="study-row history">
+        <button class="lq-btn" id="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
+        <button class="lq-btn" id="redo" aria-label="Повторить" title="Повторить (Ctrl+Y)">↷</button>
+        <button class="lq-btn lq-btn--sm" id="clear">Очистить</button>
+      </div>
+    </div>
+    <div id="plane"><svg id="board" viewBox="0 0 840 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Координатная плоскость с векторами"></svg></div>
+    <div class="study-row controls">
+      <label><input id="snap" type="checkbox" checked>По клеткам</label>
+      <label><input id="chain" type="checkbox">Цепочка</label>
+      <label><input id="labels" type="checkbox" checked>Номера</label>
+      <label><input id="axes" type="checkbox" checked>Сетка</label>
+      <label><input id="sum" type="checkbox">Сумма</label>
+    </div>
+    <p class="note" id="drawingHelp"></p>
+    <div class="board-stats">
+      <div><span>Векторов</span><strong id="count"></strong></div>
+      <div><span>Сумма</span><strong id="sumValue"></strong></div>
+      <div><span>Длина суммы</span><strong id="norm"></strong></div>
+    </div>
+    <p class="note" id="status" role="status"></p>
+  </section>
+  <aside class="glass">
+    <div class="board-tools">
+      <label>Масштаб сетки<select id="scale"><option value="2">До 5 по x</option><option value="1" selected>До 10 по x</option><option value="0.5">До 20 по x</option><option value="0.25">До 40 по x</option></select></label>
+      <h2 class="h3" id="selected">Новый вектор</h2>
+      <div class="coordinates">
+        <label>Начало X<input id="x1" value="0"></label>
+        <label>Начало Y<input id="y1" value="0"></label>
+        <label>Конец X<input id="x2" value="3"></label>
+        <label>Конец Y<input id="y2" value="1"></label>
+      </div>
+      <div class="study-row" id="colors" role="group" aria-label="Цвет стрелки"></div>
+      <div class="study-row"><button class="lq-btn lq-btn--sm lq-btn--primary" id="add">Добавить</button>
+      <button class="lq-btn lq-btn--sm" id="apply">Изменить</button>
+      <button class="lq-btn lq-btn--sm" id="remove">Удалить</button></div>
+    </div>
+    <div class="board-tools">
+      <h2 class="h3">Векторы рисунка</h2>
+      <div id="vectorList"></div>
+      <div class="study-row"><button class="lq-btn lq-btn--sm" id="triangle">Пример суммы</button><button class="lq-btn lq-btn--sm" id="house">Домик</button></div>
+      <p class="note">Пример заменяет рисунок. Отменить действие можно кнопкой ↶.</p>
+    </div>
+  </aside>
+</main>
+<script src="assets/vectors.js"></script>
+<footer class="sitefoot">
+  <span>Training · тренажёры по высшей математике</span>
+  <span>Сделали <a href="https://github.com/Xtop1337" target="_blank" rel="noopener">Xtop1337</a> и <a href="https://github.com/il1mated" target="_blank" rel="noopener">il1mated</a> · <a href="https://github.com/Xtop1337/Training" target="_blank" rel="noopener">исходный код</a></span>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/auth.js"></script>
+</body>
+</html>

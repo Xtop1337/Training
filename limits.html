@@ -195,8 +195,10 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
     <nav aria-label="Темы"><ol id="nav"></ol></nav>
     <select class="mob" id="mob" aria-label="Тема"></select>
     <!-- Training: материалы к теме -->
+    <a class="lq-btn lq-btn--sm all-topics" href="index.html#trainers">Все тренажёры ↗</a>
     <div class="side-head">Материалы</div>
     <div class="side-docs">
+      <a class="doc-link" href="index.html?sheet=limits#materials">Шпаргалка с самопроверкой ↗</a>
       <a class="doc-link" href="pdf/limits-cheatsheet.pdf" target="_blank" rel="noopener"><span class="doc-link__ic ">PDF</span><span>Шпаргалка<small>3 страницы: алгоритм и методы</small></span></a>
       <a class="doc-link" href="pdf/limits-guide.pdf" target="_blank" rel="noopener"><span class="doc-link__ic alt">PDF</span><span>Разбор «Как найти любой предел»<small>10 страниц с примерами</small></span></a>
     </div>
@@ -2061,6 +2063,7 @@ function renderTopic(){
     renderProblem($('#card'),T.probs[state.i],{label:`Задача ${state.i+1}`,onResult:ok=>{if(ok){done[key(state.t,state.i)]=true;save();renderNav();
       const d=body.querySelector(`.dots button[data-i="${state.i}"]`);if(d)d.classList.add('ok')}}});
   }
+  TopicPicker.action();
 }
 
 /* ---------- кнопки ввода (@ — место курсора) ---------- */
@@ -2221,7 +2224,7 @@ const GEN=[
   ()=>({f:pick(['x*ln(x)','x^x','x^sin(x)',`x^${RI(2,3)}*ln(x)`]),a:'0+',tag:'0·∞, 0⁰'}),
   ()=>({f:pick([`x^${RI(2,4)}/e^x`,`ln(x)/x^(1/${RI(2,3)})`,`x^(1/x)`,`(ln(x))^2/x`,`x*(e^(1/x)-1)`,`x*ln(1+${RI(2,5)}/x)`]),a:'inf',tag:'сравнение роста'}),
   ()=>{const k=RN(1,3);return {f:pick([`1/x-1/sin(x)`,`1/x-1/(e^x-1)`,`ctg(x)-1/x`,`1/(${k}x)-1/tg(${k}x)`]),a:'0',tag:'∞−∞'}},
-  ()=>({f:pick(['(sin(x)/x)^(1/x^2)','(1+tg(x))^ctg(x)','(cos(x))^ctg(x)^2',`((x^2+${RI(1,3)})/(x^2-1))^(x^2)`]),a:pick(['0']),tag:'1^∞'}),
+  ()=>({f:pick(['(sin(x)/x)^(1/x^2)','(1+tg(x))^ctg(x)','(cos(x))^ctg(x)^2',`((1+${RI(1,3)}x^2)/(1-x^2))^(1/x^2)`]),a:pick(['0']),tag:'1^∞'}),
   ()=>{const a=RI(2,5),b=a+RI(1,3);return {f:`(${b}^x-${a}^x)/x`,a:'0',tag:'эквивалентности'}}]
 ];
 function makeGen(lvl){
@@ -2237,15 +2240,16 @@ function makeGen(lvl){
   return makeGen(1);
 }
 function renderGen(){
-  const G=state.gen;if(!G.cur)G.cur=makeGen(G.lvl);
+  const G=state.gen;if(!G.cur)G.cur=TopicPicker.pick();
   const P=G.cur;
   main.innerHTML=`<div class="lect">Бесконечная практика</div><h2>Генератор задач</h2>
   <div class="row" style="margin-top:-4px"><span class="stat">Уровень:</span><div class="seg" id="lv">${[['1','простой'],['2','средний'],['3','сложный']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${G.lvl===+k}" style="font-family:'Golos Text',sans-serif;font-size:14px">${l}</button>`).join('')}</div>
   <span class="stat">Решено подряд: <b id="st">${G.streak}</b> · всего: <b id="sv">${G.solved}</b></span></div>
   <div id="card" style="margin-top:18px"></div>
   <div class="navrow"><span></span><button class="btn primary" id="nx">Новая задача</button></div>`;
-  main.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{G.lvl=+b.dataset.l;G.cur=makeGen(G.lvl);renderGen()});
-  $('#nx').onclick=()=>{G.cur=makeGen(G.lvl);renderGen()};
+  if(TopicPicker.setup())return;
+  main.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{G.lvl=+b.dataset.l;G.cur=TopicPicker.pick();renderGen()});
+  $('#nx').onclick=()=>{G.cur=TopicPicker.pick();renderGen()};
   const card=$('#card');
   card.innerHTML=`<div class="lect">Найди предел</div><div class="q">${P.q}</div>
     <div class="ansrow"><label for="ans">=</label><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="3/5, e^2, inf…"><button class="btn primary" id="chk">Проверить</button></div>
@@ -2292,11 +2296,11 @@ function renderExam(){
 $('#examBtn').onclick=startExam;
 $('#resetBtn').onclick=()=>{if(confirm('Сбросить отметки о решённых задачах?')){done={};save();render()}};
 /* Training: связь с аккаунтом (assets/auth.js) — прогресс с сервера и лимит задач без входа */
-window.TrainerBridge={key:KEY,mode:()=>state.mode,genTask:()=>state.gen.cur,onSave:null,
+window.TrainerBridge={key:KEY,mode:()=>state.mode==='gen' && state.gen.topic!==undefined?'topic':state.mode,genTask:()=>state.gen.cur,onSave:null,
   setDone(d){done=d||{};try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render()}};
-render();
-
 </script>
+<script src="assets/topic-picker.js"></script>
+<script>TopicPicker.start()</script>
 <!-- Training: подвал и общий скрипт сайта -->
 <footer class="sitefoot">
   <span><a href="index.html">Training</a> · <a href="index.html#materials">Все материалы</a> · <a href="index.html#about">О сайте</a></span>

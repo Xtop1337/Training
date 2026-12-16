@@ -12,6 +12,9 @@
     {id:'derivatives',key:'deriv-progress-v1',total:116,title:'Производные'},
     {id:'integrals',key:'integrals-progress-v1',total:161,title:'Интегралы'}
   ];
+  if(typeof Courses!=='undefined') Courses.forEach(function(c){
+    TOPICS.push({id:c.id, key:c.id+'-progress-v1', title:c.title, total:3*c.lessons.length});
+  });
   function plural(n,one,few,many){var a=n%10,b=n%100;return a===1&&b!==11?one:(a>=2&&a<=4&&(b<12||b>14)?few:many)}
   function solved(t){
     try{var o=JSON.parse(store.get(t.key)||'{}')||{};return Object.keys(o).filter(function(k){return o[k]}).length}catch(e){return 0}
