@@ -92,6 +92,9 @@
 .gen-select{display:grid;grid-template-columns:minmax(0,2fr) minmax(145px,1fr);gap:14px}
 .gen-select label,.answers label,.drawing label{font-size:14px;font-weight:500;display:grid;gap:5px}
 .answers{align-items:end}
+.paper .calc-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:end}
+.paper .answers label{overflow-wrap:anywhere}
+.paper .answers label sup{line-height:1}
 .answers label{flex:1 1 136px;max-width:260px}
 .fb:empty{display:none}
 .fb{padding:10px 14px;border-radius:13px;background:var(--fill);font-size:16px}

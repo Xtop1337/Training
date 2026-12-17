@@ -1,5 +1,5 @@
 // Строки каждой темы содержат правило, объяснение и функцию задачи.
-// task — разбор, практика 1–6 и генератор. challenge — практика 7–10 с новым условием.
+// task — пример к теории. Дополнительные постановки на основе task и challenge собраны в variety.js.
 const Courses = (() => {
   const M = (...rows) => '<span class="math-matrix">' + rows.map(row => '<span>' + row.map(n=>'<b>'+n+'</b>').join('') + '</span>').join('') + '</span>';
   const follow = (question,labels,answers,formula,steps,check) =>

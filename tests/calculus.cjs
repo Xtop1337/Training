@@ -8,16 +8,24 @@ for(const name of ['limits','derivatives','integrals']){
  }
  // Одинаковый набор для регрессий, без внешних зависимостей.
  vm.runInContext('let seed = 123457; Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)',sandbox);
+ sandbox.document.body={dataset:{topic:name}};
+ vm.runInContext(fs.readFileSync('assets/topic-picker.js','utf8'),sandbox);
  const out=vm.runInContext('('+ (name=>{
   let count=0;
   const issues=[],fail=(t,i,m,P)=>issues.push([t,i,m,P.f||P.y||P.q,P.ans]);
   for(const topic of TOPICS){
     const questions=new Set(topic.probs.map(p=>p.q));
+    const targets=new Set(topic.probs.filter(p=>p.original).map(p=>p.lab));
+    if(targets.size<2)throw Error('Повтор цели '+topic.title);
+    const nums=topic.probs.filter(p=>['lim','num','def'].includes(p.type));
+    for(const [i,p] of nums.entries())for(const q of nums.slice(0,i)){
+      if(checkAnswer(p,q.ans))throw Error('Одинаковый ответ '+topic.title+' '+p.ans);
+    }
     if(topic.probs.length<10 || questions.size!==topic.probs.length || questions.has(undefined))
       throw Error('Проверь число задач и уникальность условий в теме '+topic.title);
   }
-  TOPICS.forEach((T,t)=>T.probs.forEach((P,i)=>{
-    count++;
+  TOPICS.forEach((T,t)=>T.probs.flatMap(p=>p.original?[p,p.original]:[p]).forEach((P,i)=>{
+    if(!P.original)count++;
     try{
      if(P.type==='choice'){if(!P.opts[P.ans])fail(t,i,'choice',P);return}
      if(P.ans!=null&&!checkAnswer(P,String(P.ans)))fail(t,i,'own answer fails',P);
@@ -38,6 +46,21 @@ for(const name of ['limits','derivatives','integrals']){
     }catch(e){fail(t,i,e.message,P)}
   }));
   const failures=[];
+  for(let level=1;level<=3;level++){
+    const g=state.gen;
+    Object.assign(g,{lvl:level,cur:null,topic:undefined});
+    for(let i=0;i<24;i++){
+      g.cur=TopicPicker.pick();
+      if(!!g.cur.inverse!==(i%2===1))throw Error('Чередование в генераторе');
+      if(g.cur.inverse&&(!checkAnswer(g.cur,g.cur.ans)||checkAnswer(g.cur,String(+g.cur.ans+1))))throw Error(g.cur.q);
+    }
+  }
+  TOPICS.forEach((T,t)=>{
+    const g=state.gen;
+    Object.assign(g,{topic:t,queue:[],cur:null});
+    const seen=new Set(T.probs.map(()=>TopicPicker.pick().q));
+    if(seen.size!==T.probs.length)throw Error('Повтор в генераторе '+T.title);
+  });
   for(let level=1;level<=3;level++)for(let i=0;i<100;i++){
    let g;try{
     g=makeGen(level);

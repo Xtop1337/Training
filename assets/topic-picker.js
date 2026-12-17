@@ -1,10 +1,61 @@
 /* Дополнение к генераторам исходных трёх тренажёров. */
 const TopicPicker=(()=>{
   const g=state.gen;
+  // В бесконечной практике между обычными заданиями даём обратные вопросы.
+  function inverse(level,kind){
+    const a=2+Math.floor(Math.random()*7), b=2+Math.floor(Math.random()*6);
+    const problem=(lab,x,q,hint,work)=>({type:'num',inverse:true,lab:lab+' =',ans:String(x),q,hint,
+      sol:[hint,work,lab+' = '+x+'.']});
+    switch(document.body.dataset.topic){
+      case 'limits':
+        if(level===1)return kind?
+          problem('k',a,`Предел kx + ${b} при x → 2 равен ${2*a+b}. Найди k.`,'Подставь x = 2.',`Из 2k + ${b} = ${2*a+b} получим 2k = ${2*a}.`):
+          problem('x₀',b,`В какой точке x₀ у ${a}/(x − ${b})² предел равен +∞?`,'Найди нуль знаменателя.',`Квадрат стремится к нулю с положительной стороны, если x − ${b} → 0.`);
+        if(level===2)return kind?
+          problem('a',a*b,`При x → 0 дробь sin(ax)/sin(${b}x) стремится к ${a}. Найди a.`,'Синусы эквивалентны аргументам.',`Отношение равно в пределе a/${b}. Умножь ${a} на ${b}.`):
+          problem('c',b*b,`Для какого c у (x² − c)/(x − ${b}) конечный предел при x → ${b}?`,'Обнули числитель в той же точке.',`Нужно ${b}² − c = 0. Затем сокращается x − ${b}.`);
+        return kind?
+          problem('ln L',-a*b,`L — предел (1 − ${a}x) в степени ${b}/x при x → 0. Найди ln L.`,'Перейди к логарифму и примени ln(1 + u) ∼ u.',`${b} ln(1 − ${a}x)/x → ${b}·(−${a}).`):
+          problem('a',2*a,`Найди положительное a, если (1 − cos(ax))/x² → ${2*a*a} при x → 0.`,'Разложи косинус до второго порядка.',`a²/2 = ${2*a*a}, значит a² = ${4*a*a}.`);
+      case 'derivatives':
+        if(level===1)return kind?
+          problem('x₀',-a,`Где у y = x² + ${2*a}x + ${b} касательная горизонтальна?`,'Приравняй производную нулю.',`2x₀ + ${2*a} = 0. Раздели на 2.`):
+          problem('k',2*a*b,`Найди наклон касательной к графику y = ${a}x² при x = ${b}.`,'Вычисли y′ в точке.',`y′ = ${2*a}x. Умножь ${2*a} на ${b}.`);
+        if(level===2)return kind?
+          problem('y′(0)',a*b,`Найди y′(0), если y = ${a} sin(${b}x).`,'Учитывай производную аргумента.',`y′ = ${a}·${b} cos(${b}x). В нуле косинус равен 1.`):
+          problem('c',a,`Для y = (${b}x + c)eˣ дано y′(0) = ${b+a}. Найди c.`,'Примени правило произведения.',`В нуле получаем ${b} + c = ${b+a}.`);
+        return kind?
+          problem('y″(0)',-a*b*b,`Вычисли y″(0) для y = ${a} cos(${b}x).`,'Дважды примени правило цепочки.',`y′ = −${a*b} sin(${b}x), y″ = −${a*b*b} cos(${b}x).`):
+          problem('a',a,`Для y = exp(a sin(${b}x)) известно y′(0) = ${a*b}. Найди a.`,'В нуле экспонента и косинус равны 1.',`Правило цепочки даёт ${b}a = ${a*b}.`);
+      case 'integrals':
+        if(level===1)return kind?
+          problem('C',-b,`Для F(x) = ${a}x² + C известно F(2) = ${4*a-b}. Найди C.`,'Подставь 2 вместо x.',`${4*a} + C = ${4*a-b}. Вычти ${4*a}.`):
+          problem('b',b,`Найди положительное b, если интеграл ${2*a}x от 0 до b равен ${a*b*b}.`,'Возьми первообразную.',`${a}b² = ${a*b*b}. Значит, b² = ${b*b}.`);
+        if(level===2)return kind?
+          problem('F(1)',a+b,`F′(x) = ${3*a}x², F(0) = ${b}. Найди F(1).`,'Прирост первообразной равен интегралу.',`F(x) = ${a}x³ + ${b}. Подставь 1.`):
+          problem('u₂',a*a+b,`Для интеграла x/(x² + ${b}) от 0 до ${a} сделали замену u = x² + ${b}. Найди верхнюю границу u₂.`,'Используй старую верхнюю границу в замене.',`u₂ = ${a}² + ${b}.`);
+        return kind?
+          problem('p',b+1,`Интеграл 1/xᵖ от 1 до +∞ равен 1/${b}. Найди p при p больше 1.`,'Перейди к пределу интеграла с конечной верхней границей.',`1/(p − 1) = 1/${b}. Следовательно, p − 1 = ${b}.`):
+          problem('c',-a,`У первообразной ${a}xeˣ вид (${a}x + c)eˣ + C. Найди c.`,'Продифференцируй произведение.',`Производная равна (${a}x + ${a} + c)eˣ. Значит, ${a} + c = 0.`);
+    }
+  }
+  function sameLimit(a,b){
+    if(document.body.dataset.topic!=='limits'||!b)return false;
+    const x=a.res.L,y=b.res.L;
+    return x.k===y.k&&(x.k!=='fin'||Math.abs(x.v-y.v)<1e-9);
+  }
   function pick(){
     if(g.topic===undefined){
+      if(g.cur&&!g.cur.inverse){
+        g.kind=!g.kind;
+        let next=inverse(g.lvl,g.kind);
+        for(let i=0;i<8&&next.ans===g.inverseAnswer;i++)next=inverse(g.lvl,g.kind);
+        g.inverseAnswer=next.ans;
+        return next;
+      }
       let next=makeGen(g.lvl);
-      for(let i=0;i<6&&next.q===g.cur?.q;i++)next=makeGen(g.lvl);
+      for(let i=0;i<8&&(next.q===g.previous?.q||sameLimit(next,g.previous));i++)next=makeGen(g.lvl);
+      g.previous=next;
       return next;
     }
     const probs=TOPICS[g.topic].probs;
@@ -33,10 +84,10 @@ const TopicPicker=(()=>{
       setTopic:t=>choose(t===''?undefined:+t),
       solved:()=>g.solved,streak:reset=>reset?(g.streak=0):g.streak,
       modeText:bank?'Задачи этой темы идут без повторов до конца круга.':'Новые условия на каждом уровне. В серию идут ответы с первой попытки без просмотра решения.'});
-    if(!bank)return false;
+    if(!bank&&!g.cur.inverse)return false;
     const t=g.topic,i=g.index;
-    main.querySelector('.lect').textContent='Практика по теме';
-    const title=`Задача ${TOPICS[t].probs.length-g.queue.length} из ${TOPICS[t].probs.length} · ${TOPICS[t].title}`;
+    if(bank)main.querySelector('.lect').textContent='Практика по теме';
+    const title=bank?`Задача ${TOPICS[t].probs.length-g.queue.length} из ${TOPICS[t].probs.length} · ${TOPICS[t].title}`:'Найди неизвестную величину';
     let tried=false,finished=false;
     renderProblem($('#card'),g.cur,{label:title,onResult:ok=>{
       if(finished)return;
@@ -45,14 +96,14 @@ const TopicPicker=(()=>{
       g.solved++;
       g.streak=tried?0:g.streak+1;
       score(true);
-      done[key(t,i)]=true;save();renderNav();
+      if(bank){done[key(t,i)]=true;save();renderNav()}
       $('#card').querySelectorAll('input.ans,#chk,[data-c]').forEach(b=>b.disabled=true);
     }});
     for(const id of ['#solB','#autoB'])$(id)?.addEventListener('click',()=>{
       if(!finished){tried=true;g.streak=0;score()}
     });
     $('#nx').onclick=()=>{g.cur=pick();renderGen()};
-    if(!g.queue.length)$('#nx').textContent='Новый круг';
+    if(bank&&!g.queue.length)$('#nx').textContent='Новый круг';
     return true;
   }
 
@@ -100,6 +151,20 @@ const TopicPicker=(()=>{
   function action(){
     const task=state.tab==='prac'?'&task='+(state.i+1):state.tab==='ex'?'&mode=example':'';
     history.replaceState(null,'','?topic='+state.t+task);
+    // Дополнительный пример не заменяет зачёт за основную задачу.
+    const current=state.tab==='prac' && TOPICS[state.t].probs[state.i];
+    if(current?.original){
+      const toggle=document.createElement('button');
+      toggle.className='btn ghost';
+      toggle.textContent='Дополнительная задача';
+      toggle.onclick=()=>{
+        renderProblem($('#card'),current.original,{label:'Дополнительная задача · без зачёта',onResult:()=>{}});
+        toggle.textContent='Вернуться к основной задаче';
+        toggle.onclick=()=>renderTopic();
+        $('#card').scrollIntoView({block:'nearest'});
+      };
+      $('#body').append(toggle);
+    }
     const b=document.createElement('button');
     b.className='btn ghost';
     b.textContent='Перемешать задачи темы';

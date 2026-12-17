@@ -16,6 +16,7 @@
   const btn=(text,id,primary=false)=>`<button id="${id}" class="lq-btn${primary?' lq-btn--primary':''}">${text}</button>`;
   const options=(active,progress=false)=>lessons.map((l,i)=>
     `<option value="${i}" ${i===active?'selected':''}>${l.title}${progress?' · '+solved(i)+'/'+count:''}</option>`).join('');
+  const plain=s=>s.replaceAll('<sup>','^').replace(/<[^>]*>/g,'');
   const question=p=>`<div class="problem">${p.question}</div>`;
   function steps(p,l){
     const i=lessons.indexOf(l);
@@ -125,26 +126,35 @@
       task();
     }
   }
-  function calculator(){
+  function calculator(slot=variant){
     const l=lessons[index];
-    const values=[2,3,4];
-    const ref=l.task(...values).question;
-    const enabled=values.map((v,i)=>[v+1,v+2].some(x=>l.task(...values.map((y,j)=>i===j?x:y)).question!==ref));
+    const values=Practice.parameters(l,slot);
+    const make=p=>Practice.build(l,slot,p);
+    const ref=make(values).question;
+    const enabled=values.map((v,i)=>[2,3,4,5,6,7,8,9].some(x=>make(values.map((y,j)=>i===j?x:y)).question!==ref));
+    const formats=[0,...numbers].map(n=>{
+      const p=Practice.fixed(l,n);
+      const label=n?n+'. '+(p.labels||Coach.get(id,index).labels).join(', '):'Пример к теории';
+      return `<option value="${n}" ${n===slot?'selected':''}>${plain(label)}</option>`;
+    }).join('');
     main.innerHTML=`<p class="eyebrow">${title}</p><h2>Калькулятор с решением</h2>
-      <label>Задача<select id="calcLesson">${options(index)}</select></label>
+      <div class="gen-select calc-options"><label>Тема<select id="calcLesson">${options(index)}</select></label>
+      <label>Что найти<select id="calcVariant">${formats}</select></label></div>
       <p class="note">Выбери тип задачи и меняй параметры от 2 до 9. Условие обновится сразу. В некоторых формулах один параметр меняет несколько чисел.</p>
       <div class="study-row answers">${values.map((v,i)=>enabled[i]?`<label>Параметр ${'abc'[i]}<input type="number" min="2" max="9" step="1" inputmode="numeric" id="param${i}" value="${v}"></label>`:'').join('')}</div>
       <div id="calcQuestion" aria-live="polite"></div>
       <div class="study-row">${btn('Рассчитать по шагам','calculate',true)}${btn('Другие числа','shuffle')}</div>
       <section id="calcResult"></section>`;
     $('calcLesson').onchange=e=>{index=+e.target.value;open('calc',false)};
+    $('calcVariant').onchange=e=>calculator(+e.target.value);
     function preview(){
       $('calcResult').innerHTML='';
       const p=values.map((v,i)=>enabled[i]?Number($('param'+i).value):v);
       const valid=p.every(x=>Number.isInteger(x)&&x>=2&&x<=9);
       $('calculate').disabled=!valid;
-      $('calcQuestion').innerHTML=valid?question(l.task(...p)):'Введи целые числа от 2 до 9.';
-      return valid?l.task(...p):null;
+      const task=valid?make(p):null;
+      $('calcQuestion').innerHTML=valid?question(task):'Введи целые числа от 2 до 9.';
+      return task;
     }
     values.forEach((v,i)=>{if(enabled[i])$('param'+i).oninput=preview});
     $('shuffle').onclick=()=>{
@@ -163,7 +173,8 @@
     problem=last=Practice.generate(single?[lessons[index]]:lessons,level,last);
     main.innerHTML=`<p class="eyebrow">${title}</p><h2>Генератор задач</h2>
       <div id="runControls"></div>
-      <a href="${link(lessons.indexOf(problem.lesson))}">${problem.lesson.title}</a><div id="task"></div>${btn('Новая задача','next',true)}`;
+      <div class="study-row"><a href="${link(lessons.indexOf(problem.lesson))}">${problem.lesson.title}</a>
+      ${single?`<span class="eyebrow">Задача ${count-problem.queue.length} из ${count}</span>`:''}</div><div id="task"></div>${btn('Новая задача','next',true)}`;
     Studio.setup({
       node:$('runControls'),level,selected:single?index:'',
       options:'<option value="">Все темы вперемешку</option>'+options(single?index:-1),
@@ -172,6 +183,7 @@
       setLevel:value=>{level=value;random()},
       solved:()=>total,streak:reset=>reset?(streak=0):streak
     });
+    if(single&&!problem.queue.length)$('next').textContent='Новый круг';
     $('next').onclick=random;
     task();
   }
@@ -215,7 +227,7 @@
     tick();
     let tried=false,seen=false,finished=false;
     $('task').innerHTML=(tab==='gen'&&level===0?'<div class="given-rule">'+(p.formula||l.formula)+'</div>':'')+question(p)+`<div class="study-row answers">
-      ${p.answers.map((_,i)=>`<label>${labels[i]}<input class="ans" autocomplete="off" placeholder="Число или дробь"></label>`).join('')}
+      ${p.answers.map((_,i)=>`<label><span>${labels[i]}</span><input class="ans" autocomplete="off" placeholder="Число или дробь"></label>`).join('')}
       ${btn('Проверить','chk',true)}</div>
       <small class="note">Можно ввести −2, 0,75 или 3/4. Для периодической дроби используй обычную дробь.</small>
       <div class="fb" role="status"></div>
@@ -246,7 +258,7 @@
       const wrong=values.findIndex((v,i)=>!Practice.matches(v,p.answers[i]));
       const ok=wrong===-1;
       fb.className='fb '+(ok?'ok':'bad');
-      fb.textContent=ok?'Верно!':test?'Ответ не совпал.':(fields.length>1?'Проверь поле '+(wrong+1)+'. ':'Попробуй ещё раз. ')+p.steps[0].replace(/<[^>]*>/g,' ');
+      fb.textContent=ok?'Верно!':test?'Ответ не совпал.':'Проверь поле «'+plain(labels[wrong])+'». '+plain(p.steps[0]);
       if(tab==='gen'){
         if(ok)total++;
         streak=ok&&!tried&&!seen?streak+1:0;
@@ -258,7 +270,7 @@
       $('chk').disabled=true;
       fields.forEach(f=>f.disabled=true);
       if(!test&&$('timer'))$('timer').removeAttribute('id');
-      if(ok&&!test&&!seen)fb.textContent='Верно! '+verification;
+      if(ok&&!test&&!seen)fb.textContent='Верно! '+plain(verification);
       if(ok&&tab!=='gen'){
         const n=test?exam.list[exam.results.length].n:variant;
         done[i+'-'+n]=true;
