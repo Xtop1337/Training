@@ -150,6 +150,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/lesson-notes.css">
 </head>
 <body data-page="trainer" data-topic="derivatives">
 <!-- Training: фон и верхняя панель сайта -->
@@ -1466,11 +1467,12 @@ function renderTopic(){
   main.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderTopic()});
   const body=$('#body');
   if(state.tab==='theory'){
-    body.innerHTML=`<ul class="theory">${T.theory.map(x=>`<li>${x}</li>`).join('')}</ul>${T.note?`<p class="note">${T.note}</p>`:''}
+    body.innerHTML=`${LessonNotes.theory("derivatives",state.t)}<ul class="theory">${T.theory.map(x=>`<li>${x}</li>`).join('')}</ul>${T.note?`<p class="note">${T.note}</p>`:''}
     <div class="navrow"><span></span><button class="btn primary" id="toEx">К разбору примера</button></div>`;
     $('#toEx').onclick=()=>{state.tab='ex';renderTopic()};
   }else if(state.tab==='ex'){
-    body.innerHTML=`<div class="q">${T.ex.q}</div><div class="steps"><ol>${T.ex.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    body.innerHTML=`${LessonNotes.example("derivatives",state.t)}
+    <details class="case-original"><summary>Ещё один пример</summary><div class="q">${T.ex.q}</div><div class="steps"><ol>${T.ex.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></details>
     <div class="navrow"><span></span><button class="btn primary" id="toPr">Решать задачи</button></div>`;
     $('#toPr').onclick=()=>{state.tab='prac';renderTopic()};
   }else{
@@ -1732,6 +1734,8 @@ window.TrainerBridge={key:KEY,mode:()=>state.mode==='gen' && state.gen.topic!==u
   setDone(d){done=d||{};try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render()}};
 
 </script>
+<script src="assets/study-cases.js"></script>
+<script src="assets/lesson-notes.js"></script>
 <script src="assets/studio.js"></script>
 <script>Studio.sidebar("derivatives")</script>
 <script src="assets/topic-picker.js"></script>

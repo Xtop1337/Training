@@ -67,7 +67,7 @@
     gen.href=(simple?id+'.html?':'course.html?id='+id+'&')+'mode=gen';
     gen.textContent='Генератор';
     card.querySelector('.topic__actions').append(gen);
-    const searches=lessons.map(l=>normalize(l.title+' '+(l.theory||'')+' '+(l.formula||'')));
+    const searches=lessons.map((l,i)=>normalize([l.title,l.theory,l.formula,LessonNotes.search(id,i)].join(' ')));
     const header=normalize(title+' '+card.querySelector('.topic__covers').textContent);
     entries.push({id,title,lessons,card,menu,header,searches,simple});
   }
@@ -144,16 +144,20 @@
   function sheet(){
     const {id,title,lessons}=entries.find(e=>e.id===select.value);
     const q=normalize($('findSheet').value);
-    const rows=guides[id]||lessons.map((l,i)=>{
+    const rows=lessons.map((l,i)=>{
+      if(guides[id])return guides[id].find(row=>row[0]===i)||[i];
       const ex=Practice.fixed(l,0);
       return [i,l.formula,l.theory,ex.question,...ex.steps,'Ответ · '+ex.answers.map(Practice.display).join(' · ')];
     });
     $('sheetTitle').textContent=title;
-    $('sheetBody').innerHTML=rows.filter(row=>normalize(lessons[row[0]].title+' '+row.join(' ')).includes(q))
-      .map(([i,rule,theory,question,...solution])=>`<article class="sheet-row"><h4>${lessons[i].title}</h4>
-      <div class="equation">${rule}</div><p>${theory}</p>
-      <details><summary>Разбор примера</summary><p><b>${question}</b></p>
-      <ol>${solution.map(s=>`<li>${s}</li>`).join('')}</ol></details>
+    $('sheetBody').innerHTML=rows.filter(row=>normalize([lessons[row[0]].title,...row,
+      LessonNotes.search(id,row[0])].join(' ')).includes(q))
+      .map(([i,rule,theory,question,...solution])=>`<article class="sheet-row"><h4>${i+1}. ${lessons[i].title}</h4>
+      ${rule?`<div class="equation">${rule}</div><p>${theory}</p>
+      <details><summary>Короткий пример</summary><p><b>${question}</b></p>
+      <ol>${solution.map(s=>`<li>${s}</li>`).join('')}</ol></details>`:''}
+      ${LessonNotes.theory(id,i)}
+      <details><summary>Подробный разбор</summary>${LessonNotes.example(id,i,false)}</details>
       <a href="${link(id,i)}">К теме и практике →</a></article>`).join('')||'<p>Совпадений нет. Попробуй другое слово.</p>';
     $('expand').textContent='Показать все разборы';
   }

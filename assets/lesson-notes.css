@@ -1,0 +1,58 @@
+/* Подробные примеры в тренажёрах и печатных конспектах. */
+.case-theory,.case-solution{
+  display:grid;gap:16px;min-width:0;color:var(--ink);overflow-wrap:anywhere;
+  font:400 17px/1.62 var(--f-body);text-align:left}
+.case-theory strong,.case-check strong,.case-tools strong{font:600 17px/1.35 var(--f-body)}
+.case-theory>div>p,.case-check>p{margin:5px 0 0}
+.case-ref{font:400 13px/1.55 var(--f-body);color:var(--muted)}
+.case-ref span{display:block;font-weight:600;color:var(--accent)}
+.case-theory{border-left:3px solid var(--accent);padding:2px 0 2px 18px}
+.case-question{font:500 19px/1.65 var(--f-body);padding:15px 19px;
+  background:color-mix(in oklab,var(--accent) 8%,var(--fill));border:1px solid var(--rim-soft);border-radius:18px}
+.case-matrix{display:inline-table;vertical-align:middle;margin:4px 3px;padding:1px 3px;
+  border-inline:1.8px solid currentColor;border-radius:9px;font:19px/1.32 var(--f-math)}
+.case-matrix>span{display:table-row}
+.case-matrix b{display:table-cell;font-weight:400;padding:0 .34em;text-align:center;white-space:nowrap}
+.case-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.case-solution button{
+  font:500 14px/1.35 var(--f-body);color:var(--accent);cursor:pointer;
+  background:var(--fill);border:1px solid var(--edge);border-radius:24px;
+  padding:9px 15px;justify-self:start}
+.case-solution button:hover{background:var(--fill-hover)}
+.case-solution button[data-case-next]{color:var(--on-accent);background:var(--accent)}
+.case-solution .case-steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.case-solution .case-steps li{position:relative;counter-increment:step;
+  padding:1px 0 17px 43px;margin:0;min-height:30px;break-inside:avoid}
+.case-steps li:last-child{padding-bottom:0}
+.case-steps li:before{content:counter(step);position:absolute;top:0;left:0;
+  display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;border-radius:50%;
+  background:var(--fill-hover);border:1px solid var(--rim-soft);color:var(--accent);
+  box-shadow:0 4px 10px -6px var(--shade);font:600 14px/1 var(--f-body)}
+.case-steps li:has(+li:not([hidden])):after{content:'';position:absolute;
+  left:14px;top:35px;bottom:5px;border-left:1px solid var(--edge)}
+.case-check{border-left:3px solid var(--mint);background:color-mix(in oklab,var(--mint) 7%,var(--fill));padding:12px 16px;border-radius:0 14px 14px 0}
+.case-check strong{color:var(--mint)}
+.case-solution [hidden]{display:none!important}
+.case-original{min-width:0;overflow-wrap:anywhere}
+.case-original summary{color:var(--accent);cursor:pointer;font:500 16px/1.4 var(--f-body)}
+#body>.case-original{margin:20px 0;padding:15px 18px;border:1px solid var(--edge);border-radius:16px;background:var(--fill)}
+#body>.case-original[open] summary{margin-bottom:16px}
+#body>.case-theory{margin-bottom:22px}
+.sheet-row .case-theory,.sheet-row .case-solution{margin:14px 0 6px;font-size:16px}
+@media(max-width:600px){
+  .case-theory,.case-solution{font-size:16px;gap:13px}
+  .case-theory{padding-left:12px}
+  .case-question{font-size:17px;padding:13px}
+  .case-matrix{font-size:17px}
+  .case-solution .case-steps li{padding-left:35px}
+  .case-steps li:before{width:26px;height:26px}
+  .case-steps li:has(+li:not([hidden])):after{left:12px}
+}
+@media print{
+  .case-solution button{display:none!important}
+  .case-solution li[hidden],.case-solution .case-check[hidden]{display:block!important}
+  .case-solution,.case-theory,.sheet-row .case-solution,.sheet-row .case-theory{display:block;font-size:11pt}
+  .case-ref,.case-tools,.case-question,.case-check,.case-theory>div{margin:6pt 0;break-inside:avoid}
+  .case-question{font-size:12pt}
+  .sheet-row:has(.case-solution){break-inside:auto}
+}

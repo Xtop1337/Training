@@ -78,7 +78,7 @@
   }
   function open(mode,scroll=true){
     tab=mode;
-    const suffix=mode==='gen'?'&mode=gen&mix='+Number(!single):mode==='practice'?'&task='+variant:'';
+    const suffix=mode==='gen'?'&mode=gen&mix='+Number(!single):mode==='practice'?'&task='+variant:mode==='example'?'&mode=example':'';
     history.replaceState(null,'',link(index)+suffix);
     if(tab==='gen')random();
     else if(tab==='exam')startExam();
@@ -97,11 +97,14 @@
     if(tab==='theory'){
       const board=['linear','vectors','complex','calculus'].includes(id)?'<a class="lq-btn" href="vectors.html">Построить векторы ↗</a>':'';
       body.innerHTML=`<p>${l.theory}</p><div class="equation">${l.formula}</div>
+        ${LessonNotes.theory(id,index)}
         <div class="study-row">${btn('Разобрать пример','example',true)}${board}</div>`;
       $('example').onclick=()=>open('example');
     }else if(tab==='example'){
       const ex=Practice.fixed(l,0);
-      body.innerHTML=question(ex)+steps(ex,l)+btn('Решить самостоятельно','practice',true);
+      body.innerHTML=LessonNotes.example(id,index)+
+        `<details class="case-original"><summary>Ещё один пример</summary>${question(ex)}${steps(ex,l)}</details>`+
+        btn('Решить самостоятельно','practice',true);
       $('practice').onclick=()=>open('practice');
     }else{
       problem=Practice.fixed(l,variant);
@@ -275,5 +278,6 @@
   window.addEventListener('storage',e=>{if(e.key===key){done=read();paint()}});
   const requested=Number(params.get('task'));
   if(numbers.includes(requested))variant=requested;
-  open(params.get('mode')==='gen'?'gen':numbers.includes(requested)?'practice':'theory',false);
+  const mode=params.get('mode');
+  open(mode==='gen'?'gen':numbers.includes(requested)?'practice':mode==='example'?'example':'theory',false);
 })();

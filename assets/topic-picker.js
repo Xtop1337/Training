@@ -98,7 +98,7 @@ const TopicPicker=(()=>{
     history.replaceState(null,'',state.mode==='gen'?'?mode=gen'+topic:location.pathname);
   }
   function action(){
-    const task=state.tab==='prac'?'&task='+(state.i+1):'';
+    const task=state.tab==='prac'?'&task='+(state.i+1):state.tab==='ex'?'&mode=example':'';
     history.replaceState(null,'','?topic='+state.t+task);
     const b=document.createElement('button');
     b.className='btn ghost';
@@ -110,6 +110,7 @@ const TopicPicker=(()=>{
     const params=new URLSearchParams(location.search);
     const n=Number(params.get('topic'));
     if(Number.isInteger(n)&&TOPICS[n])state.t=n;
+    if(params.get('mode')==='example')state.tab='ex';
     const task=Number(params.get('task'));
     if(Number.isInteger(task)&&TOPICS[state.t].probs[task-1]){
       state.tab='prac';

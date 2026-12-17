@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/auth.css">
 <script>try{var t=localStorage.getItem('training-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/lesson-notes.css">
 </head>
 <body data-page="home">
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -306,14 +307,24 @@
     </div>
 
     <div class="release-clock glass">
-      <div><p class="eyebrow">С выхода последней версии</p><b>Training 2.2</b></div>
+      <div><p class="eyebrow">С выхода последней версии</p><b>Training 2.3</b></div>
       <div id="elapsed" role="timer" aria-label="Время с выхода версии"></div>
     </div>
     <div class="releases">
-      <article class="release glass release--latest" data-sheen data-version="2.2">
+      <article class="release glass release--latest" data-sheen data-version="2.3">
+        <header class="release__head"><span class="release__ver">v2.3</span>
+          <time class="release__date" datetime="2026-12-17T02:38:36Z">17 декабря 2026</time>
+          <span class="release__now">Последняя</span>
+        </header>
+        <h3 class="release__title">Подробные разборы для каждой темы</h3>
+        <ul class="release__list">
+          <li><span class="tag tag--new">Новое</span><span>В каждой теме есть объяснение метода, пример по учебному материалу и проверка результата. Страницы указаны по нумерации PDF, для главы о системах уравнений — по книге.</span></li>
+          <li><span class="tag tag--better">Улучшено</span><span>Открывай решение по одному шагу или целиком. В материалах можно искать по условию и номеру примера.</span></li>
+        </ul>
+      </article>
+      <article class="release glass" data-sheen data-version="2.2">
         <header class="release__head"><span class="release__ver">v2.2</span>
           <time class="release__date" datetime="2026-12-16T17:02:35Z">16 декабря 2026</time>
-          <span class="release__now">Последняя</span>
         </header>
         <h3 class="release__title">По десять задач в каждой теме</h3>
         <ul class="release__list">
@@ -493,6 +504,8 @@
 
 <script src="assets/courses.js"></script>
 <script src="assets/practice.js"></script>
+<script src="assets/study-cases.js"></script>
+<script src="assets/lesson-notes.js"></script>
 <script src="assets/catalog.js"></script>
 <script src="assets/studio.js"></script>
 <script>Studio.materials()</script>
